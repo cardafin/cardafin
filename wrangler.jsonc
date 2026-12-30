@@ -1,0 +1,11 @@
+// cardafin.com before Cardafin Cloud opens: the static page in site/, on Cloudflare.
+//   npx wrangler deploy
+{
+  "name": "cardafin-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "cardafin.com", "custom_domain": true },
+    { "pattern": "www.cardafin.com", "custom_domain": true }
+  ]
+}
