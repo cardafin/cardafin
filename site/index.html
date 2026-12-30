@@ -66,14 +66,14 @@
 
   <!-- The product, drawn with its own design system. A picture: nothing in it can be pressed. -->
   <div class="wrap stage">
-    <figure class="shot" role="img" aria-label="Cardafin's home page: a total of 9,932.75 ADA across three wallets, a table of coins and tokens, and recent payments. Beside it the Cardafin Web Wallet asks before it signs a payment of 25 ADA to @ben.">
+    <figure class="shot" role="img" aria-label="Cardafin's home page: a total of 9,932.75 ADA across three wallets, a table of coins and tokens, and recent payments. A payment is sent: the Send page is filled in, the Cardafin Web Wallet asks before it signs 25 ADA to @ben, and the payment appears in recent activity.">
       <div class="shot-in" aria-hidden="true" inert>
         <div class="chrome"><i></i><i></i><i></i><span class="chrome-url"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z"/></svg>cardafin.com</span></div>
         <div class="app">
           <div class="rail">
             <div class="rail-top"><span class="brand"><img src="mark.svg" alt="">Cardafin</span></div>
             <div class="rail-body">
-              <nav><a aria-current="page">Home</a><a>Send</a><a>Receive</a><a>Activity</a><a>People</a></nav>
+              <nav><a aria-current="page" data-nav="home">Home</a><a data-nav="send">Send</a><a>Receive</a><a>Activity</a><a>People</a></nav>
               <div class="rail-group">Build</div>
               <nav><a>Tokens</a><a>Contracts</a><a>Developers</a><a>Explorer</a></nav>
               <div class="rail-foot"><span class="net test">Preprod</span><span class="status"><i class="dot"></i><span class="num">Block <span data-block>2,163,000</span></span></span></div>
@@ -81,11 +81,12 @@
           </div>
           <div class="frame">
             <div class="topbar">
-              <div class="crumb"><b>Home</b></div>
+              <div class="crumb"><b data-crumb>Home</b></div>
               <span class="find"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="muted">Pay or find a person, address, token</span></span>
-              <div class="right"><span class="btn primary">Send</span><span class="btn">Receive</span><span class="btn">Request</span><span class="avatar lg">M</span></div>
+              <div class="right"><span class="btn primary" data-go-send>Send</span><span class="btn">Receive</span><span class="btn">Request</span><span class="avatar lg">M</span></div>
             </div>
-            <div class="work">
+            <div class="views">
+            <div class="work" data-view="home">
               <div class="strip">
                 <div class="lead"><div class="strip-label">Total, 3 wallets</div><div class="strip-value">₳<span data-total>9,932.75</span></div><div class="strip-note num">≈ $<span data-fiat>3,781</span></div></div>
                 <div><div class="strip-label">You can send</div><div class="strip-value">₳<span data-usable>9,922.78</span></div><div class="strip-note">₳9.97 stays with tokens</div></div>
@@ -119,6 +120,19 @@
                 </div>
               </div>
             </div>
+            <div class="work" data-view="send" data-off>
+              <div class="box send-box">
+                <div class="box-head"><h3>Send</h3><span class="small muted">From <b>Everyday</b></span></div>
+                <div class="send-rows">
+                  <div><span>To</span><span class="input" data-f="to"></span></div>
+                  <div><span>Amount</span><span class="input num" data-f="amount"></span></div>
+                  <div><span>Note</span><span class="input" data-f="note"></span></div>
+                </div>
+                <div class="pay-row"><span>You pay</span><span><span data-f="pay">₳0.00</span><small>Network fee ₳0.17</small></span></div>
+                <div class="box-foot spread"><span class="status" data-f="state"></span><span class="btn primary" data-approve>Approve in your wallet</span></div>
+              </div>
+            </div>
+            </div>
           </div>
         </div>
       </div>
@@ -127,20 +141,21 @@
       <div class="pop" aria-hidden="true" inert data-pop>
         <div class="slimbar pop-bar"><span class="brand"><img src="mark.svg" alt="">Web Wallet</span><span class="status"><i class="dot warn"></i>Preprod</span></div>
         <div class="pop-body">
-          <div><div class="small muted">Request from <span class="num">cardafin.com</span></div><div class="pop-title">Pay ₳25.00</div></div>
+          <div><div class="small muted">Request from <span class="num">cardafin.com</span></div><div class="pop-title">Pay ₳<span data-p="gets">25.00</span></div></div>
           <div class="box">
-            <div class="pay-row"><span>You pay</span><span>₳25.17</span></div>
+            <div class="pay-row"><span>You pay</span><span>₳<span data-p="pay">25.17</span></span></div>
             <div class="pairs"><div><span>Network fee</span><span class="num">₳0.17</span></div></div>
           </div>
           <div class="box">
             <div class="pairs">
-              <div><span>To @ben</span><span class="num">₳25.00<small class="addr">addr_test1qz8gq0…6i8orsj8sf</small></span></div>
+              <div><span>To <span data-p="who">@ben</span></span><span class="num">₳<span data-p="gets">25.00</span><small class="addr" data-p="addr">addr_test1qz8gq0…6i8orsj8sf</small></span></div>
               <div><span>Signs with</span><span><b>Everyday /0</b></span></div>
             </div>
           </div>
         </div>
         <div class="pop-foot"><span class="pop-done"><i class="dot"></i>Signed. On its way.</span><span class="btn">Not now</span><span class="btn primary" data-sign>Sign</span></div>
       </div>
+      <span class="cursor" aria-hidden="true" data-cursor><svg viewBox="0 0 20 20"><path d="M4 2.5v13.2l3.6-3.3 2.4 5.3 2.3-1-2.4-5.2h4.9z"/></svg></span>
     </figure>
   </div>
 </section>
