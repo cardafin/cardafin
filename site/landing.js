@@ -52,12 +52,11 @@
     [2600, () => { pop.dataset.step = 'press'; }],
     [260, () => { pop.dataset.step = 'done'; }],
     [1100, () => { row('Out', '', '@ben', 'Just now · Lunch', '-₳25.17', false); setTotal(total - 25.17); }],
-    [1500, () => { pop.dataset.away = ''; }],
     [1800, nextBlock],
     [2200, () => { row('In', 'good', 'Café customer 4', 'Just now', '+₳12.00', true); setTotal(total + 12); }],
     [3000, nextBlock],
     [2400, () => { row('In', 'good', '@ivan', 'Just now · Tickets', '+₳13.17', true); setTotal(total + 13.17); }],
-    [3200, () => { feed.innerHTML = firstFeed; delete pop.dataset.step; delete pop.dataset.away; }],
+    [3200, () => { feed.innerHTML = firstFeed; delete pop.dataset.step; }],
   ];
 
   let at = 0;
