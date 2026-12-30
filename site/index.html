@@ -66,16 +66,22 @@
 
   <!-- The product, drawn with its own design system. A picture: nothing in it can be pressed. -->
   <div class="wrap stage">
-    <figure class="shot" role="img" aria-label="Cardafin's home page: a total of 9,932.75 ADA across three wallets, a table of coins and tokens, and recent payments. A payment is sent: the Send page is filled in, the Cardafin Web Wallet asks before it signs 25 ADA to @ben, and the payment appears in recent activity.">
+    <div class="scenes on-dk" data-scenes aria-label="What the picture shows">
+      <button type="button" data-scene="send" aria-pressed="true"><i>01</i>Send</button>
+      <button type="button" data-scene="receive" aria-pressed="false"><i>02</i>Receive</button>
+      <button type="button" data-scene="contract" aria-pressed="false"><i>03</i>Open a contract</button>
+      <button type="button" data-scene="token" aria-pressed="false"><i>04</i>Make a token</button>
+    </div>
+    <figure class="shot" role="img" aria-label="Cardafin at work, in four short scenes. A payment of 25 USDM is sent to @ben and the Cardafin Web Wallet asks before it signs. A payment of 40 USDM is received at a new address. A contract to sell a token for a price is opened. A new token is made. Each appears in recent activity as pending, then confirmed.">
       <div class="shot-in" aria-hidden="true" inert>
         <div class="chrome"><i></i><i></i><i></i><span class="chrome-url"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z"/></svg>cardafin.com</span></div>
         <div class="app">
           <div class="rail">
             <div class="rail-top"><span class="brand"><img src="mark.svg" alt="">Cardafin</span></div>
             <div class="rail-body">
-              <nav><a aria-current="page" data-nav="home">Home</a><a data-nav="send">Send</a><a>Receive</a><a>Activity</a><a>People</a></nav>
+              <nav><a aria-current="page" data-nav="home">Home</a><a data-nav="send">Send</a><a data-nav="receive">Receive</a><a>Activity</a><a>People</a></nav>
               <div class="rail-group">Build</div>
-              <nav><a>Tokens</a><a>Contracts</a><a>Developers</a><a>Explorer</a></nav>
+              <nav><a data-nav="tokens">Tokens</a><a data-nav="contracts">Contracts</a><a>Developers</a><a>Explorer</a></nav>
               <div class="rail-foot"><span class="net test">Preprod</span><span class="status"><i class="dot"></i><span class="num">Block <span data-block>2,163,000</span></span></span></div>
             </div>
           </div>
@@ -83,7 +89,7 @@
             <div class="topbar">
               <div class="crumb"><b data-crumb>Home</b></div>
               <span class="find"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="muted">Pay or find a person, address, token</span></span>
-              <div class="right"><span class="btn primary" data-go-send>Send</span><span class="btn">Receive</span><span class="btn">Request</span><span class="avatar lg">M</span></div>
+              <div class="right"><span class="btn primary" data-go="send">Send</span><span class="btn" data-go="receive">Receive</span><span class="btn">Request</span><span class="avatar lg">M</span></div>
             </div>
             <div class="views">
             <div class="work" data-view="home">
@@ -97,7 +103,7 @@
                 <div class="box side">
                   <div class="box-head"><h3>Recent activity</h3><span class="shot-link">View all</span></div>
                   <div class="items" data-feed>
-                    <div class="item"><span class="tag good">In</span><span class="what"><span>Café customer 3</span><span>10:55</span></span><span class="amt pos">+₳10.00</span></div>
+                    <div class="item"><span class="tag good">In</span><span class="what"><span>Café customer 3</span><span>10:55</span></span><span class="amt pos">+10.00 USDM</span></div>
                     <div class="item"><span class="tag">Out</span><span class="what"><span>@judy</span><span>09:39 · Rent share</span></span><span class="amt">-₳100.00</span></div>
                     <div class="item"><span class="tag warn">Reward</span><span class="what"><span>Staking rewards</span><span>Yesterday</span></span><span class="amt pos">+₳4.10</span></div>
                     <div class="item"><span class="tag good">In</span><span class="what"><span>@ivan</span><span>Yesterday · Lunch</span></span><span class="amt pos">+₳14.50</span></div>
@@ -108,12 +114,11 @@
                   <div class="box-head"><h3>Holdings</h3><div class="tools"><div class="seg"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Coins</button><button type="button" aria-pressed="false">Tokens</button></div><span class="btn sm">New token</span></div></div>
                   <table>
                     <thead><tr><th>Asset</th><th>Held in</th><th class="num">Balance</th><th class="num">Value</th></tr></thead>
-                    <tbody>
+                    <tbody data-holdings>
                       <tr><td><span class="asset"><span class="coin">₳</span><b>ADA</b><span class="muted">Cardano</span></span></td><td class="muted">3 wallets</td><td class="num"><span data-total>9,932.75</span></td><td class="num">≈ $<span data-fiat>3,781</span></td></tr>
+                      <tr><td><span class="asset"><span class="coin token">$</span><b>USDM</b><span class="muted">US dollar coin</span></span></td><td class="muted">Everyday</td><td class="num"><span data-usdm>1,250.00</span></td><td class="num">≈ $<span data-usdm-fiat>1,250</span></td></tr>
                       <tr><td><span class="asset"><span class="coin token">D</span><b>DRIP</b><span class="muted">Drip Coffee points</span></span></td><td class="muted">2 wallets</td><td class="num">2,000</td><td class="num muted">no price</td></tr>
-                      <tr><td><span class="asset"><span class="coin token">I</span><b>IVN</b><span class="muted">IvanCoin</span></span></td><td class="muted">3 wallets</td><td class="num">988,700</td><td class="num muted">no price</td></tr>
-                      <tr><td><span class="asset"><span class="coin token">P</span><b>PLOT</b></span></td><td class="muted">2 wallets</td><td class="num">90</td><td class="num muted">no price</td></tr>
-                      <tr><td><span class="asset"><span class="coin token">A</span><b>ATLAS #7</b><span class="tag">One of a kind</span></span></td><td class="muted">Savings</td><td class="num">1</td><td class="num muted">no price</td></tr>
+                      <tr data-atlas><td><span class="asset"><span class="coin token">A</span><b>ATLAS #7</b><span class="tag">One of a kind</span></span></td><td class="muted" data-atlas-where>Savings</td><td class="num">1</td><td class="num muted">no price</td></tr>
                     </tbody>
                   </table>
                   <div class="box-foot spread"><span class="shot-wallets"><span class="muted">Wallets</span><span><b>Everyday</b> <span class="num">₳7,079.42</span></span><span><b>Savings</b> <span class="num">₳2,650.92</span></span><span><b>Shop</b> <span class="num">₳202.41</span></span></span><span class="shot-link">Add a wallet</span></div>
@@ -121,15 +126,54 @@
               </div>
             </div>
             <div class="work" data-view="send" data-off>
-              <div class="box send-box">
+              <div class="box task-box">
                 <div class="box-head"><h3>Send</h3><span class="small muted">From <b>Everyday</b></span></div>
-                <div class="send-rows">
-                  <div><span>To</span><span class="input" data-f="to"></span></div>
-                  <div><span>Amount</span><span class="input num" data-f="amount"></span></div>
-                  <div><span>Note</span><span class="input" data-f="note"></span></div>
+                <div class="task-rows">
+                  <div><span>To</span><span class="input" data-f="send-to"></span></div>
+                  <div><span>Amount</span><span class="with-unit"><span class="input num" data-f="send-amount"></span><span class="unit"><span class="coin token sm">$</span>USDM</span></span></div>
+                  <div><span>Note</span><span class="input" data-f="send-note"></span></div>
                 </div>
-                <div class="pay-row"><span>You pay</span><span><span data-f="pay">₳0.00</span><small>Network fee ₳0.17</small></span></div>
-                <div class="box-foot spread"><span class="status" data-f="state"></span><span class="btn primary" data-approve>Approve in your wallet</span></div>
+                <div class="pay-row"><span>You pay</span><span><span data-f="send-pay">0.00 USDM</span><small>Network fee ₳0.17</small></span></div>
+                <div class="box-foot spread"><span class="status" data-f="send-state"></span><span class="btn primary" data-act="send">Approve in your wallet</span></div>
+              </div>
+            </div>
+
+            <div class="work" data-view="receive" data-off>
+              <div class="box task-box">
+                <div class="box-head"><h3>Receive</h3><span class="small muted">Into <b>Everyday</b></span></div>
+                <div class="recv">
+                  <div class="recv-qr" data-qr></div>
+                  <div class="recv-say">
+                    <div class="recv-name"><span class="avatar lg">M</span><b>@maya</b></div>
+                    <div><div class="small muted">A new address for this payment</div><div class="addr cut" data-f="recv-addr">addr_test1qq7k2m…v9d3xw5f0p</div></div>
+                    <div class="recv-wait" data-f="recv-state"><i class="dot warn"></i>Waiting for a payment</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="work" data-view="contracts" data-off>
+              <div class="box task-box wide">
+                <div class="box-head"><h3>New contract</h3><span class="small muted">Six ready-made</span></div>
+                <div class="kinds">
+                  <span class="tile" data-kind="sell"><b>Sell for a price</b></span><span class="tile"><b>Pay in parts</b></span><span class="tile"><b>Paid over time</b></span><span class="tile"><b>Borrow on a token</b></span><span class="tile"><b>Dead man’s switch</b></span><span class="tile"><b>Highest bid wins</b></span>
+                </div>
+                <div class="task-rows">
+                  <div><span>You sell</span><span class="input" data-f="con-token"></span></div>
+                  <div><span>Price</span><span class="input num" data-f="con-price"></span></div>
+                </div>
+                <div class="box-foot spread"><span class="status" data-f="con-state"></span><span class="btn primary" data-act="contract">Open the contract</span></div>
+              </div>
+            </div>
+
+            <div class="work" data-view="tokens" data-off>
+              <div class="box task-box">
+                <div class="box-head"><h3>New token</h3><span class="small muted">Made in <b>Everyday</b></span></div>
+                <div class="task-rows">
+                  <div><span>Name</span><span class="input" data-f="tok-name"></span></div>
+                  <div><span>How many</span><span class="input num" data-f="tok-amount"></span></div>
+                </div>
+                <div class="box-foot spread"><span class="status" data-f="tok-state"></span><span class="btn primary" data-act="token">Make the token</span></div>
               </div>
             </div>
             </div>
@@ -141,14 +185,14 @@
       <div class="pop" aria-hidden="true" inert data-pop>
         <div class="slimbar pop-bar"><span class="brand"><img src="mark.svg" alt="">Web Wallet</span><span class="status"><i class="dot warn"></i>Preprod</span></div>
         <div class="pop-body">
-          <div><div class="small muted">Request from <span class="num">cardafin.com</span></div><div class="pop-title">Pay ₳<span data-p="gets">25.00</span></div></div>
+          <div><div class="small muted">Request from <span class="num">cardafin.com</span></div><div class="pop-title" data-p="title">Pay 25.00 USDM</div></div>
           <div class="box">
-            <div class="pay-row"><span>You pay</span><span>₳<span data-p="pay">25.17</span></span></div>
-            <div class="pairs"><div><span>Network fee</span><span class="num">₳0.17</span></div></div>
+            <div class="pay-row"><span data-p="label">You pay</span><span data-p="value">25.00 USDM</span></div>
+            <div class="pairs"><div><span>Network fee</span><span class="num" data-p="fee">₳0.17</span></div></div>
           </div>
           <div class="box">
-            <div class="pairs">
-              <div><span>To <span data-p="who">@ben</span></span><span class="num">₳<span data-p="gets">25.00</span><small class="addr" data-p="addr">addr_test1qz8gq0…6i8orsj8sf</small></span></div>
+            <div class="pairs" data-p="rows">
+              <div><span>To @ben</span><span class="num">25.00 USDM<small class="addr">addr_test1qz8gq0…6i8orsj8sf</small></span></div>
               <div><span>Signs with</span><span><b>Everyday /0</b></span></div>
             </div>
           </div>
