@@ -1,0 +1,65 @@
+{
+  "name": "cardafin",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Cardafin: every Cardano wallet, payment, token and contract under one name. The website, its server, and the Cardafin Web Wallet.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test 'src/**/*.test.ts' 'web/**/*.test.mjs' 'test-wallet/**/*.test.mjs' 'extension/**/*.test.mjs'",
+    "test:postgres": "node scripts/with-postgres.mjs node --experimental-strip-types --disable-warning=ExperimentalWarning --test 'src/**/*.pg-test.ts'",
+    "test:interop": "node --experimental-strip-types --test 'interop/*.interop.mjs'",
+    "e2e": "node scripts/e2e.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:e2e:wallets": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test --test-concurrency=1 'e2e/wallets/*.e2e.mjs'",
+    "smoke:serve": "node scripts/with-postgres.mjs node scripts/smoke-serve.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm test",
+    "cli": "node --experimental-strip-types --env-file-if-exists=.env src/cli.ts",
+    "serve": "node --experimental-strip-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/http/server.ts",
+    "console": "node --experimental-strip-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/http/dev-server.ts",
+    "console:probe": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/http/probe.ts",
+    "freeze": "node scripts/freeze-ports.mjs",
+    "devnet": "node scripts/devnet.mjs",
+    "devnet:proof": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/devnet-proof.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/devnet-api-proof.mjs",
+    "devnet:journey": "node e2e/devnet-journey.mjs",
+    "devnet:payments": "node e2e/devnet-payments-journey.mjs",
+    "devnet:wallet": "node --test --test-concurrency=1 extension/e2e/devnet.e2e.mjs",
+    "devnet:watcher": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/devnet-watcher-proof.mjs",
+    "wallet:install": "node scripts/install-test-wallet.mjs",
+    "wallet:package": "node scripts/wallet-package.mjs",
+    "testnet:link": "node scripts/link-test-wallets.mjs",
+    "demo:seed": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/demo-seed.mjs",
+    "new-capability": "node scripts/new-capability.mjs",
+    "contracts:vectors": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contracts.mjs vectors",
+    "contracts:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contracts.mjs check",
+    "contracts:build": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contracts.mjs build",
+    "contracts:devnet": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contracts-devnet.mjs",
+    "contracts:devnet:all": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contracts-devnet-all.mjs",
+    "test:contracts": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test 'src/adapters/plutus/*.test.ts' 'src/capabilities/contracts/*.test.ts'"
+  },
+  "dependencies": {
+    "@blockfrost/blockfrost-js": "6.2.0",
+    "@lucid-evolution/lucid": "0.8.9",
+    "nodemailer": "10.6.5",
+    "pg": "8.23.1"
+  },
+  "overrides": {
+    "rimraf": "6.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
+    "typescript": "5.9.3"
+  },
+  "homepage": "https://cardafin.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cardafin/cardafin.git"
+  },
+  "bugs": "https://github.com/cardafin/cardafin/issues"
+}

@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Ajay George
+#
+# cardafin, one container, SQLite on a volume:
+#
+#   cp .env.example .env        # then edit it
+#   docker compose up -d
+#
+# With Postgres instead (see docs/HOSTING.md, "From SQLite to Postgres"):
+#
+#   POSTGRES_PASSWORD=… docker compose --profile postgres up -d
+#   # and in .env:  DATABASE_URL=postgres://cardafin:…@postgres:5432/cardafin
+
+services:
+  cardafin:
+    build: .
+    image: cardafin:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # The key that seals stored secrets: required, from .env (make one with: openssl rand -base64 32).
+      # Never put it in this file, and keep a copy somewhere safe: the volume alone cannot be read without it.
+      CARDAFIN_SECRET_KEY: ${CARDAFIN_SECRET_KEY:?set CARDAFIN_SECRET_KEY in .env (openssl rand -base64 32)}
+      # Where the SQLite file (and on a test network the mail file) is kept: the volume below.
+      CARDAFIN_DATA_DIR: /data
+      CARDAFIN_HTTP_PORT: "8787"
+    ports:
+      # Only this machine: put a TLS-terminating proxy (Caddy, nginx) in front for the world.
+      - "127.0.0.1:${CARDAFIN_PUBLISH_PORT:-8787}:8787"
+    volumes:
+      - cardafin-data:/data
+    # Time for requests in flight and the payment watcher's round to finish.
+    stop_grace_period: 20s
+
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cardafin
+      POSTGRES_DB: cardafin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - cardafin-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardafin -d cardafin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  cardafin-data:
+  cardafin-postgres:

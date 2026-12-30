@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* The toolbar popup, 600 by 600: the dark bar, a white bar with the wallet in
+   use and the tabs, a body that scrolls, and a thin bar at the bottom that
+   names the host the wallet reads the chain from. Layout only: the parts and
+   the colours come from the design system (cds/), the wallet's own few from
+   wallet.css. A new tab is one more button in .tabs and one more function
+   that returns boxes. */
+
+/* The window is the size the browser gives it, whatever the text size: px. */
+html, body { width: 600px; height: 600px; overflow: hidden; }
+.popup { display: flex; flex-direction: column; width: 600px; height: 600px; }
+
+.bar { flex: none; display: flex; align-items: stretch; justify-content: space-between; gap: var(--space-12); padding: 0 var(--space-8) 0 var(--space-16); min-height: 2.75rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+/* the tabs' own line lies on the bar's */
+.bar > .tabs { flex: none; margin-bottom: -1px; }
+.who { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.who .select { max-width: 12.5rem; font-weight: 600; }
+.who .tag { flex: none; }
+.wname { font-weight: 600; max-width: 13.75rem; }
+
+.main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12); }
+.main > * { flex: none; }
+.main.narrow { padding: var(--space-20) 6.25rem; }
+
+.source { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--control-sm); padding: 0 var(--space-16); background: var(--surface); border-top: 1px solid var(--line); font: var(--type-small); color: var(--muted); }
+.source .mono { color: var(--fg); }
+.source #ver { color: var(--muted); }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.narrow .seg { align-self: stretch; display: flex; }
+.narrow .seg > button { flex: 1; justify-content: center; padding: 0 var(--space-6); }
+.center { text-align: center; }
+
+.qr-wrap { display: grid; place-items: center; padding: var(--space-16) var(--space-16) var(--space-2); }
+.qr-wrap.big { padding: var(--space-16); }
+.qr.big { width: 17.5rem; height: 17.5rem; }
+
+/* The same page in a full tab (popup.html?tab=1): one column in the middle, as tall as the window. */
+html.tab, html.tab body { width: auto; height: 100%; }
+html.tab .popup { width: 100%; max-width: 42.5rem; height: 100vh; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+html.tab .qr.big { width: 22.5rem; height: 22.5rem; }
+
+/* "More": each place is a row with a mark that says it opens */
+.chev { width: .4375rem; height: .4375rem; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); flex: none; }
+
+/* a token or a site with what belongs to it under it */
+.token + .token, .site-block + .site-block { border-top: 1px solid var(--line-soft); }
+.grant, .token-detail { background: var(--surface-2); border-top: 1px solid var(--line-soft); }
+
+.input.limit { width: 6.875rem; text-align: right; }
+.select.asset { max-width: 9.375rem; flex: none; }
+.hint .tag { margin-right: var(--space-6); }
+.cam { width: 100%; max-height: 16.25rem; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--dk); }

@@ -1,0 +1,383 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* The pictures of /pictures.mjs: cardafin itself in a small window, the four
+   of what it does (one name, new addresses, where the money goes, tokens),
+   and the six contracts. Every colour is a
+   token of app.css, so they follow the theme.
+
+   Movement. A thing is drawn where it ends; its @keyframes here bring it
+   there from where it starts, by transform and opacity only. A picture plays
+   only inside .px-play, stops while off the screen (.px-paused), and
+   with "less motion" asked for app.css turns every animation off: what is
+   left is each picture's last frame, standing still. */
+
+/* ---- shared -------------------------------------------------------------------------- */
+.px { display: block; width: 100%; height: auto; }
+/* the ground a picture stands on: a fine dot grid */
+.px-ground { background-color: var(--surface-2); background-image: radial-gradient(circle, var(--line) .7px, transparent 1.1px); background-size: 16px 16px; background-position: 8px 8px; }
+
+.px text { font-family: var(--font-sans); }
+.px-lbl { fill: var(--muted); font: 500 11px var(--font-sans); text-anchor: middle; }
+.px-lbl.px-start { text-anchor: start; }
+.px-lbl.px-on { fill: var(--link); }
+.px-initial { fill: var(--on-mark); font: 600 11px var(--font-sans); text-anchor: middle; }
+
+.px-person circle { fill: var(--mark); }
+.px-tile rect { stroke: var(--surface-2); stroke-width: 1; }
+.px-ada rect { fill: var(--accent); }
+.px-ada text { fill: var(--on-accent); font: 600 11px var(--font-mono); text-anchor: middle; }
+.px-tok rect { fill: var(--mark); }
+.px-tok path { fill: none; stroke: var(--on-mark); stroke-width: 1.5; }
+.px-wire { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.px-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+.px-box-on { fill: var(--accent-tint); stroke: var(--accent-ui); stroke-width: 1.5; opacity: 0; }
+.px-lit .px-box-on { opacity: 1; }
+.px-lock rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.px-lock path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.px-clock circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.px-clock path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.px-paper path { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; }
+.px-paper path + path { fill: none; }
+.px-track { fill: var(--line-soft); }
+.px-fill, .px-seg-on, .px-marker, .px-bar-top { fill: var(--accent-ui); }
+.px-seg { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
+.px-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; }
+.px-bar { fill: var(--accent-edge); }
+.px-outbid { opacity: .35; }
+.px-ping { fill: none; stroke: var(--accent-ui); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+/* a row of little ones: no words, a heavier line */
+.px-small .px-lbl, .px-small .px-initial, .px-small .px-ada text { display: none; }
+.px-small .px-box, .px-small .px-box-on, .px-small .px-axis { stroke-width: 2.4; }
+.px-small .px-wire { stroke-width: 1.8; }
+.px-small .px-lock rect, .px-small .px-lock path, .px-small .px-clock circle, .px-small .px-clock path, .px-small .px-tok path { stroke-width: 2; }
+
+/* ---- what plays ------------------------------------------------------------------------- */
+.px-play .px-a { animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45, .05, .3, 1); animation-fill-mode: both; }
+.px-paused .px-a, .px-paused.px-a { animation-play-state: paused; }
+
+/* ---- Sell for a price: 9 s ------------------------------------------------------------ */
+.px-sell .px-a { animation-duration: 9s; }
+.px-play .px-sell-ada { animation-name: px-sell-ada; }
+.px-play .px-sell-tok { animation-name: px-sell-tok; }
+.px-play .px-sell-lit { animation-name: px-sell-lit; }
+/* the coins: with the buyer (+192), into the box (+109), out to the seller (0) */
+@keyframes px-sell-ada {
+  0%, 10% { transform: translateX(192px); opacity: 1; }
+  26%, 42% { transform: translateX(109px); }
+  60%, 90% { transform: translateX(0); opacity: 1; }
+  94% { transform: translateX(0); opacity: 0; }
+  95% { transform: translateX(192px); opacity: 0; }
+  100% { transform: translateX(192px); opacity: 1; }
+}
+/* the token: in the box (-109) until the money is in, then to the buyer (0) */
+@keyframes px-sell-tok {
+  0%, 42% { transform: translateX(-109px); opacity: 1; }
+  60%, 90% { transform: translateX(0); opacity: 1; }
+  94% { transform: translateX(0); opacity: 0; }
+  95% { transform: translateX(-109px); opacity: 0; }
+  100% { transform: translateX(-109px); opacity: 1; }
+}
+@keyframes px-sell-lit { 0%, 46% { opacity: 1; } 60%, 94% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ---- Pay in parts: 11 s ----------------------------------------------------------------- */
+.px-parts .px-a { animation-duration: 11s; }
+.px-play .px-parts-c1 { animation-name: px-parts-c1; }
+.px-play .px-parts-c2 { animation-name: px-parts-c2; }
+.px-play .px-parts-c3 { animation-name: px-parts-c3; }
+.px-play .px-parts-s1 { animation-name: px-parts-s1; }
+.px-play .px-parts-s2 { animation-name: px-parts-s2; }
+.px-play .px-parts-s3 { animation-name: px-parts-s3; }
+.px-play .px-parts-tok { animation-name: px-parts-tok; }
+.px-play .px-parts-lit { animation-name: px-parts-lit; }
+/* a part: appears with the buyer (+192), passes behind the box, stays with the seller */
+@keyframes px-parts-c1 { 0%, 5% { transform: translateX(192px); opacity: 0; } 8% { transform: translateX(192px); opacity: 1; } 20%, 90% { transform: translateX(0); opacity: 1; } 94%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes px-parts-c2 { 0%, 25% { transform: translateX(186px); opacity: 0; } 28% { transform: translateX(186px); opacity: 1; } 40%, 90% { transform: translateX(0); opacity: 1; } 94%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes px-parts-c3 { 0%, 45% { transform: translateX(180px); opacity: 0; } 48% { transform: translateX(180px); opacity: 1; } 60%, 90% { transform: translateX(0); opacity: 1; } 94%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes px-parts-s1 { 0%, 17% { opacity: 0; } 21%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes px-parts-s2 { 0%, 37% { opacity: 0; } 41%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes px-parts-s3 { 0%, 57% { opacity: 0; } 61%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+/* the token: locked in the box (-96) until the last part, then to the buyer */
+@keyframes px-parts-tok {
+  0%, 64% { transform: translateX(-96px); opacity: 1; }
+  78%, 90% { transform: translateX(0); opacity: 1; }
+  94% { transform: translateX(0); opacity: 0; }
+  95% { transform: translateX(-96px); opacity: 0; }
+  100% { transform: translateX(-96px); opacity: 1; }
+}
+@keyframes px-parts-lit { 0%, 66% { opacity: 1; } 78%, 94% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ---- Paid over time: 11 s ------------------------------------------------------------- */
+.px-overtime .px-a { animation-duration: 11s; }
+.px-play .px-overtime-day { animation-name: px-overtime-day; animation-timing-function: linear; }
+.px-play .px-overtime-c1 { animation-name: px-overtime-c1; }
+.px-play .px-overtime-c2 { animation-name: px-overtime-c2; }
+.px-play .px-overtime-c3 { animation-name: px-overtime-c3; }
+.px-play .px-overtime-lit { animation-name: px-overtime-lit; }
+/* the day: from the start of the line (-100) to each date (-72, -36, 0) */
+@keyframes px-overtime-day {
+  0%, 5% { transform: translateX(-100px); opacity: 1; }
+  16%, 28% { transform: translateX(-72px); }
+  40%, 52% { transform: translateX(-36px); }
+  64%, 90% { transform: translateX(0); opacity: 1; }
+  94% { transform: translateX(0); opacity: 0; }
+  95% { transform: translateX(-100px); opacity: 0; }
+  100% { transform: translateX(-100px); opacity: 1; }
+}
+/* a coin: in the pot until its date, then to the receiver */
+@keyframes px-overtime-c1 { 0%, 16% { transform: translateX(-76px); opacity: 1; } 28%, 90% { transform: translateX(0); opacity: 1; } 94% { transform: translateX(0); opacity: 0; } 95% { transform: translateX(-76px); opacity: 0; } 100% { transform: translateX(-76px); opacity: 1; } }
+@keyframes px-overtime-c2 { 0%, 40% { transform: translateX(-74px); opacity: 1; } 52%, 90% { transform: translateX(0); opacity: 1; } 94% { transform: translateX(0); opacity: 0; } 95% { transform: translateX(-74px); opacity: 0; } 100% { transform: translateX(-74px); opacity: 1; } }
+@keyframes px-overtime-c3 { 0%, 64% { transform: translateX(-72px); opacity: 1; } 76%, 90% { transform: translateX(0); opacity: 1; } 94% { transform: translateX(0); opacity: 0; } 95% { transform: translateX(-72px); opacity: 0; } 100% { transform: translateX(-72px); opacity: 1; } }
+@keyframes px-overtime-lit { 0%, 66% { opacity: 1; } 76%, 94% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ---- Borrow on a token: 11 s; it ends as it began, so it never has to start over ------ */
+.px-borrow .px-a { animation-duration: 11s; }
+.px-play .px-borrow-tok { animation-name: px-borrow-tok; }
+.px-play .px-borrow-ada { animation-name: px-borrow-ada; }
+.px-play .px-borrow-lit { animation-name: px-borrow-lit; }
+/* the token: left in the box (+83), back when the money is */
+@keyframes px-borrow-tok { 0%, 8% { transform: translateX(0); } 20%, 66% { transform: translateX(83px); } 80%, 100% { transform: translateX(0); } }
+/* the money: lender (0) → box (-83) → borrower (-192), and the same way back */
+@keyframes px-borrow-ada { 0%, 26% { transform: translateX(0); } 35% { transform: translateX(-83px); } 45%, 54% { transform: translateX(-192px); } 63% { transform: translateX(-83px); } 72%, 100% { transform: translateX(0); } }
+@keyframes px-borrow-lit { 0%, 12% { opacity: 0; } 20%, 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+/* ---- Dead man's switch: 13 s ----------------------------------------------------------- */
+.px-switch .px-a { animation-duration: 13s; }
+.px-switch-bar, .px-auction-bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.px-play .px-switch-bar { animation-name: px-switch-bar; animation-timing-function: linear; }
+.px-play .px-switch-ping { animation-name: px-switch-ping; animation-timing-function: ease-out; }
+.px-play .px-switch-tok { animation-name: px-switch-tok; }
+.px-play .px-switch-ada { animation-name: px-switch-ada; }
+.px-play .px-switch-lit { animation-name: px-switch-lit; }
+.px-play .px-switch-open { animation-name: px-switch-open; }
+.px-switch-open { transform: translateY(-3px); }
+/* the clock: runs down, is set full by a check-in, twice; the third time nobody comes */
+@keyframes px-switch-bar {
+  0%, 3% { transform: scaleX(1); }
+  21% { transform: scaleX(.4); }
+  24%, 27% { transform: scaleX(1); }
+  45% { transform: scaleX(.4); }
+  48%, 51% { transform: scaleX(1); }
+  76%, 93% { transform: scaleX(0); }
+  97%, 100% { transform: scaleX(1); }
+}
+/* a check-in: a ring from the owner */
+@keyframes px-switch-ping {
+  0%, 20% { transform: scale(1); opacity: 0; }
+  21% { transform: scale(1); opacity: .9; }
+  28% { transform: scale(2); opacity: 0; }
+  44% { transform: scale(1); opacity: 0; }
+  45% { transform: scale(1); opacity: .9; }
+  52%, 100% { transform: scale(2); opacity: 0; }
+}
+@keyframes px-switch-tok { 0%, 79% { transform: translateX(-87px); opacity: 1; } 90%, 93% { transform: translateX(0); opacity: 1; } 96% { transform: translateX(0); opacity: 0; } 97% { transform: translateX(-87px); opacity: 0; } 100% { transform: translateX(-87px); opacity: 1; } }
+@keyframes px-switch-ada { 0%, 79% { transform: translateX(-83px); opacity: 1; } 90%, 93% { transform: translateX(0); opacity: 1; } 96% { transform: translateX(0); opacity: 0; } 97% { transform: translateX(-83px); opacity: 0; } 100% { transform: translateX(-83px); opacity: 1; } }
+@keyframes px-switch-lit { 0%, 80% { opacity: 1; } 88%, 96% { opacity: 0; } 100% { opacity: 1; } }
+/* the lock: shut until the clock runs out, then its bow lifts */
+@keyframes px-switch-open { 0%, 76% { transform: translateY(0); } 79%, 96% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+
+/* ---- Highest bid wins: 11 s --------------------------------------------------------------- */
+.px-auction .px-a { animation-duration: 11s; }
+.px-auction-b1, .px-auction-b2, .px-auction-b3 { transform-box: fill-box; transform-origin: center bottom; }
+.px-auction-b1, .px-auction-b2 { opacity: .35; }
+.px-play .px-auction-bar { animation-name: px-auction-bar; animation-timing-function: linear; }
+.px-play .px-auction-b1 { animation-name: px-auction-b1; }
+.px-play .px-auction-b2 { animation-name: px-auction-b2; }
+.px-play .px-auction-b3 { animation-name: px-auction-b3; }
+.px-play .px-auction-top { animation-name: px-auction-top; }
+.px-play .px-auction-tok { animation-name: px-auction-tok; }
+.px-play .px-auction-lit { animation-name: px-auction-lit; }
+@keyframes px-auction-bar { 0% { transform: scaleX(1); } 60%, 93% { transform: scaleX(0); } 97%, 100% { transform: scaleX(1); } }
+/* a bid rises; when a higher one comes it fades: its money is back with the bidder */
+@keyframes px-auction-b1 { 0%, 6% { transform: scaleY(0); opacity: 1; } 14%, 26% { transform: scaleY(1); opacity: 1; } 30%, 92% { transform: scaleY(1); opacity: .35; } 96%, 100% { transform: scaleY(0); opacity: .35; } }
+@keyframes px-auction-b2 { 0%, 22% { transform: scaleY(0); opacity: 1; } 30%, 42% { transform: scaleY(1); opacity: 1; } 46%, 92% { transform: scaleY(1); opacity: .35; } 96%, 100% { transform: scaleY(0); opacity: .35; } }
+@keyframes px-auction-b3 { 0%, 38% { transform: scaleY(0); } 46%, 92% { transform: scaleY(1); } 96%, 100% { transform: scaleY(0); } }
+@keyframes px-auction-top { 0%, 60% { opacity: 0; } 64%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+/* the token: in the box (-136, +36) until the clock is out, then onto the highest bid */
+@keyframes px-auction-tok {
+  0%, 64% { transform: translate(-136px, 36px); opacity: 1; }
+  78%, 92% { transform: translate(0, 0); opacity: 1; }
+  95% { transform: translate(0, 0); opacity: 0; }
+  96% { transform: translate(-136px, 36px); opacity: 0; }
+  100% { transform: translate(-136px, 36px); opacity: 1; }
+}
+@keyframes px-auction-lit { 0%, 66% { opacity: 1; } 76%, 95% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ---- a kind's steps, beside its picture -------------------------------------------------- */
+.px-stage { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: stretch; min-width: 0; margin: 0; }
+.px-stage > .px-ground { display: grid; align-items: center; border-right: 1px solid var(--line-soft); }
+.px-steps { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 10px; align-content: center; font-size: 13px; min-width: 0; }
+.px-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); min-width: 0; }
+.px-step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font: 500 11px var(--font-mono); color: var(--muted); flex: none; }
+.px-steps li.done { color: var(--fg); }
+.px-steps li.done .px-step-n { background: var(--pos-soft); border-color: var(--pos-line); color: var(--pos); }
+.px-steps li.now { color: var(--fg); font-weight: 600; }
+.px-steps li.now .px-step-n { background: var(--accent); border-color: var(--accent-line); color: var(--on-accent); }
+.px-steps li.off { text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.px-check { width: 12px; height: 12px; }
+.px-check path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the picture on top, the steps in a row under it */
+.px-stage.px-over { grid-template-columns: minmax(0, 1fr); }
+.px-stage.px-over > .px-ground { border-right: 0; border-bottom: 1px solid var(--line-soft); justify-items: center; }
+.px-stage.px-over .px { max-width: 360px; }
+@media (max-width: 600px) {
+  .px-stage { grid-template-columns: minmax(0, 1fr); }
+  .px-stage > .px-ground { border-right: 0; border-bottom: 1px solid var(--line-soft); justify-items: center; }
+  .px-stage .px { max-width: 360px; }
+}
+
+/* ---- the four pictures of what cardafin does: 300 by 150 ------------------------------------- */
+/* the ground of a front-page picture: squared paper */
+.px-lines { background-color: var(--surface-2);
+  background-image: linear-gradient(color-mix(in srgb, var(--line-soft) 55%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 55%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px; background-position: -1px -1px; }
+.px-scene { height: 150px; }
+.px-chip2 rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.px-chip2 text { fill: var(--fg); font: 500 12px var(--font-sans); text-anchor: middle; }
+.px-chip2.px-name2 rect { fill: var(--accent); stroke: var(--accent-line); }
+.px-chip2.px-name2 text { fill: var(--on-accent); font-weight: 600; }
+.px-chip2.px-addr text { fill: var(--muted); font: 11px var(--font-mono); }
+.px-leg-line { fill: none; stroke: var(--accent-ui); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.px-leg-head { fill: var(--fg); }
+.px-leg-dot { fill: var(--accent-ui); opacity: 0; }
+.px-node rect { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+.px-node.px-quiet rect { stroke: var(--line-strong); stroke-dasharray: 4 3; }
+.px-node-t { fill: var(--fg); font: 600 11px var(--font-sans); text-anchor: middle; }
+.px-node.px-quiet .px-node-t { fill: var(--muted); }
+
+/* one name, all your wallets: 9 s. What is in each wallet runs to the one name, one after the other. */
+.px-join .px-a { animation-duration: 9s; }
+.px-join .px-leg-line { stroke-dasharray: 4 5; }
+.px-play .px-join-l1 .px-leg-dot { animation-name: px-join-d1; animation-timing-function: linear; }
+.px-play .px-join-l2 .px-leg-dot { animation-name: px-join-d2; animation-timing-function: linear; }
+.px-play .px-join-l3 .px-leg-dot { animation-name: px-join-d3; animation-timing-function: linear; }
+@keyframes px-join-d1 { 0%, 5% { transform: translateX(0); opacity: 0; } 8% { transform: translateX(0); opacity: 1; } 26% { transform: translateX(100px); opacity: 1; } 29%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-join-d2 { 0%, 33% { transform: translateX(0); opacity: 0; } 36% { transform: translateX(0); opacity: 1; } 54% { transform: translateX(100px); opacity: 1; } 57%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-join-d3 { 0%, 61% { transform: translateX(0); opacity: 0; } 64% { transform: translateX(0); opacity: 1; } 82% { transform: translateX(100px); opacity: 1; } 85%, 100% { transform: translateX(100px); opacity: 0; } }
+
+/* private by default: 12 s. A payment's line draws in, the payment at its tip, and where it lands is an address that was not there before. */
+.px-fan .px-a { animation-duration: 12s; }
+.px-play .px-fan-l1 .px-leg-line { animation-name: px-fan-l1; animation-timing-function: linear; }
+.px-play .px-fan-l2 .px-leg-line { animation-name: px-fan-l2; animation-timing-function: linear; }
+.px-play .px-fan-l3 .px-leg-line { animation-name: px-fan-l3; animation-timing-function: linear; }
+.px-play .px-fan-l4 .px-leg-line { animation-name: px-fan-l4; animation-timing-function: linear; }
+.px-play .px-fan-l1 .px-leg-dot { animation-name: px-fan-d1; animation-timing-function: linear; }
+.px-play .px-fan-l2 .px-leg-dot { animation-name: px-fan-d2; animation-timing-function: linear; }
+.px-play .px-fan-l3 .px-leg-dot { animation-name: px-fan-d3; animation-timing-function: linear; }
+.px-play .px-fan-l4 .px-leg-dot { animation-name: px-fan-d4; animation-timing-function: linear; }
+.px-play .px-fan-r1 { animation-name: px-fan-r1; }
+.px-play .px-fan-r2 { animation-name: px-fan-r2; }
+.px-play .px-fan-r3 { animation-name: px-fan-r3; }
+.px-play .px-fan-r4 { animation-name: px-fan-r4; }
+@keyframes px-fan-l1 { 0%, 6% { transform: scaleX(0); opacity: 1; } 16%, 92% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes px-fan-l2 { 0%, 26% { transform: scaleX(0); opacity: 1; } 36%, 92% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes px-fan-l3 { 0%, 46% { transform: scaleX(0); opacity: 1; } 56%, 92% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes px-fan-l4 { 0%, 66% { transform: scaleX(0); opacity: 1; } 76%, 92% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes px-fan-d1 { 0%, 5% { transform: translateX(0); opacity: 0; } 6% { transform: translateX(0); opacity: 1; } 16% { transform: translateX(100px); opacity: 1; } 19%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-fan-d2 { 0%, 25% { transform: translateX(0); opacity: 0; } 26% { transform: translateX(0); opacity: 1; } 36% { transform: translateX(100px); opacity: 1; } 39%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-fan-d3 { 0%, 45% { transform: translateX(0); opacity: 0; } 46% { transform: translateX(0); opacity: 1; } 56% { transform: translateX(100px); opacity: 1; } 59%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-fan-d4 { 0%, 65% { transform: translateX(0); opacity: 0; } 66% { transform: translateX(0); opacity: 1; } 76% { transform: translateX(100px); opacity: 1; } 79%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-fan-r1 { 0%, 15% { transform: translateX(-6px); opacity: 0; } 19%, 92% { transform: translateX(0); opacity: 1; } 96%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes px-fan-r2 { 0%, 35% { transform: translateX(-6px); opacity: 0; } 39%, 92% { transform: translateX(0); opacity: 1; } 96%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes px-fan-r3 { 0%, 55% { transform: translateX(-6px); opacity: 0; } 59%, 92% { transform: translateX(0); opacity: 1; } 96%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes px-fan-r4 { 0%, 75% { transform: translateX(-6px); opacity: 0; } 79%, 92% { transform: translateX(0); opacity: 1; } 96%, 100% { transform: translateX(0); opacity: 0; } }
+
+/* your keys stay with you: 8 s. A paper goes from cardafin to the wallet; then the coin goes from the wallet to Cardano. */
+.px-keys .px-a { animation-duration: 8s; }
+.px-keys-draft .px-leg-line { stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.px-keys-pay .px-leg-line { stroke: var(--fg); }
+.px-keys-draft .px-leg-go { opacity: 0; }
+.px-keys-c1 .px-leg-go { transform: translateX(84px); }
+.px-play .px-keys-draft .px-leg-go { animation-name: px-keys-draft; }
+.px-play .px-keys-c1 .px-leg-go { animation-name: px-keys-c1; }
+@keyframes px-keys-draft { 0%, 3% { transform: translateX(0); opacity: 0; } 8% { transform: translateX(0); opacity: 1; } 28% { transform: translateX(100px); opacity: 1; } 34%, 100% { transform: translateX(100px); opacity: 0; } }
+@keyframes px-keys-c1 { 0%, 34% { transform: translateX(10px); opacity: 0; } 40% { transform: translateX(10px); opacity: 1; } 76%, 90% { transform: translateX(84px); opacity: 1; } 97%, 100% { transform: translateX(84px); opacity: 0; } }
+
+/* coins and tokens: 8 s. Three tokens rise in, one after another. */
+.px-tokens .px-a { animation-duration: 8s; }
+.px-art { transform-box: fill-box; transform-origin: center; }
+.px-art rect { stroke: var(--line-strong); stroke-width: 1; }
+.px-art path { fill: none; stroke: #FFFFFF; stroke-width: 1.5; opacity: .85; }
+.px-art1 rect { fill: var(--accent-ui); }
+.px-art2 rect { fill: var(--mark); }
+.px-art3 rect { fill: var(--warn); }
+.px-play .px-tokens-t1 { animation-name: px-tokens-t1; }
+.px-play .px-tokens-t2 { animation-name: px-tokens-t2; }
+.px-play .px-tokens-t3 { animation-name: px-tokens-t3; }
+@keyframes px-tokens-t1 { 0%, 6% { opacity: 0; transform: translateY(10px) scale(.9); } 14%, 92% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(0) scale(1); } }
+@keyframes px-tokens-t2 { 0%, 22% { opacity: 0; transform: translateY(10px) scale(.9); } 30%, 92% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(0) scale(1); } }
+@keyframes px-tokens-t3 { 0%, 38% { opacity: 0; transform: translateY(10px) scale(.9); } 46%, 92% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(0) scale(1); } }
+
+/* ---- cardafin itself, signed in: 12 s, three pages -------------------------------------------- */
+.ad { width: 100%; font-size: 12px; line-height: 1.45; color: var(--fg); -webkit-user-select: none; user-select: none; cursor: default; }
+.ad .px-a { animation-duration: 12s; }
+.ad b { font-weight: 600; }
+.ad-all { height: 404px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px -30px var(--veil); }
+.ad-chrome { flex: none; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.ad-chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.ad-chrome span { margin-left: 10px; display: flex; align-items: center; height: 18px; padding: 0 10px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); font: 11px var(--font-mono); color: var(--muted); }
+.ad-app { flex: 1; display: flex; min-height: 0; }
+.ad-rail { flex: none; width: 136px; display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; background: var(--dk); color: var(--dk-soft); }
+.ad-brand { display: flex; align-items: center; gap: 7px; padding: 2px 8px 10px; color: #FFFFFF; font-weight: 600; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.wd-mark { width: 14px; height: 14px; flex: none; }
+.ad-nav { position: relative; display: flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 5px; }
+.ad-nav > b { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 8px; border-radius: 5px; background: var(--dk-2); color: #FFFFFF; font-weight: 400; box-shadow: inset 2px 0 0 var(--dk-accent); }
+.ad-stage { flex: 1; position: relative; min-width: 0; background: var(--bg); }
+.ad-view { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow: hidden; }
+.ad-vh { font-weight: 600; font-size: 13px; }
+.ad-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); min-width: 0; }
+.ad-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
+.ad-stats > div { padding: 10px 12px; border-right: 1px solid var(--line); min-width: 0; }
+.ad-stats > div:last-child { border-right: 0; }
+.ad-stats small { display: block; color: var(--muted); font-size: 11px; }
+.ad-stats b { font: 600 17px var(--font-mono); }
+.ad-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line-soft); white-space: nowrap; min-width: 0; }
+.ad-row:first-child { border-top: 0; }
+.ad-av { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--line-soft); color: var(--muted); font-size: 10px; font-weight: 600; flex: none; }
+.ad-av.ad-gold { background: var(--warn-soft); color: var(--warn-fg); }
+.ad-av.ad-blue { background: var(--accent-soft); color: var(--link); }
+.ad-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ad-num { margin-left: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums; flex: none; }
+.ad-pos { color: var(--pos); }
+.ad-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ad-tile { padding: 8px; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.ad-tile i { display: block; height: 54px; margin-bottom: 6px; border-radius: 4px; }
+/* the pictures on the tokens: stand-ins for somebody's art, in the colours of the page */
+.ad-art1 { background: linear-gradient(135deg, var(--accent), var(--dk-accent)); }
+.ad-art2 { background: linear-gradient(135deg, var(--dk), var(--muted)); }
+.ad-art3 { background: linear-gradient(135deg, var(--warn-fg), var(--dk-warn)); }
+.ad-art4 { background: linear-gradient(135deg, var(--pos), var(--pos-line)); }
+.ad-deal { display: block; }
+.ad-deal > div:first-child { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ad-bar { height: 5px; margin-top: 6px; border-radius: 3px; background: var(--line-soft); overflow: hidden; }
+.ad-fill { display: block; height: 100%; border-radius: 3px; background: var(--accent-ui); }
+.ad-f25 { width: 25%; } .ad-f45 { width: 45%; } .ad-f70 { width: 70%; }
+/* which page shows, and which place in the rail is lit: Home when nothing moves */
+.ad-v2, .ad-v3, .ad-n2, .ad-n3 { opacity: 0; }
+.px-play .ad-v1 { animation-name: ad-v1; }
+.px-play .ad-v2 { animation-name: ad-v2; }
+.px-play .ad-v3 { animation-name: ad-v3; }
+.px-play .ad-n1 { animation-name: ad-n1; }
+.px-play .ad-n2 { animation-name: ad-n2; }
+.px-play .ad-n3 { animation-name: ad-n3; }
+@keyframes ad-v1 { 0% { opacity: 0; transform: translateY(6px); } 3%, 30% { opacity: 1; transform: translateY(0); } 33%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes ad-v2 { 0%, 33.3% { opacity: 0; transform: translateY(6px); } 36.3%, 63.3% { opacity: 1; transform: translateY(0); } 66.3%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes ad-v3 { 0%, 66.6% { opacity: 0; transform: translateY(6px); } 69.6%, 96.6% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes ad-n1 { 0%, 30% { opacity: 1; } 33%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ad-n2 { 0%, 32% { opacity: 0; } 34%, 63.3% { opacity: 1; } 66.3%, 100% { opacity: 0; } }
+@keyframes ad-n3 { 0%, 65.3% { opacity: 0; } 67.3%, 96.6% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 600px) {
+  .ad { font-size: 11px; }
+  .ad-all { height: 372px; }
+  .ad-rail { width: 88px; padding: 8px 4px; }
+  .ad-brand { font-size: 0; gap: 0; }
+  .ad-view { padding: 10px; gap: 8px; }
+  .ad-stats > div { padding: 8px; }
+  .ad-stats b { font-size: 13px; }
+  .ad-row { padding: 7px 8px; gap: 6px; }
+  .ad-tag { font-size: 10px; padding: 0 6px; height: 18px; }
+  .ad-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ad-tile i { height: 30px; }
+  .ad-deal .ad-tag { display: none; }
+}

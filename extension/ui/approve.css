@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* The approval window, drawn for 380 by 600: the dark bar, a body that scrolls
+   when a request is long, and a white bar at the bottom that always holds the
+   two answers. Layout only: the parts and the colours come from the design
+   system (cds/), the wallet's own few from wallet.css. */
+
+html, body { overflow: hidden; }
+.approve { display: flex; flex-direction: column; height: 100vh; min-width: 320px; }
+.body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: var(--space-12) var(--space-16); display: flex; flex-direction: column; gap: var(--space-10); }
+.body > * { flex: none; }
+.body:focus-visible { outline-offset: -2px; }
+.top { display: grid; gap: var(--space-2); }
+.from { font: var(--type-small); color: var(--muted); }
+.from .mono { color: var(--fg); overflow-wrap: anywhere; }
+.lead { color: var(--muted); font: var(--type-compact); margin-top: var(--space-2); }
+.marks { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-6); }
+/* At larger text what is wrong and the buttons do not fit side by side: the buttons go under it. */
+.answers { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-10) var(--space-16); background: var(--surface); border-top: 1px solid var(--line); }
+.answers .row { margin-left: auto; flex-wrap: nowrap; }
+.answers .err { min-width: 0; }

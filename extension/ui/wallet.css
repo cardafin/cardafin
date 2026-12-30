@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* What is the wallet's own. Every colour, font, corner and size, and every
+   general part (the dark bar, boxes, rows, buttons, fields, notes, tags, the
+   recovery phrase, the "You pay" row) comes from the Cardafin Design System,
+   which is in the package as ui/cds/ (tokens.css and cds.css: a copy, never
+   edited here; ui/cds/VERSION says which). The pages load tokens.css, cds.css,
+   this file, then popup.css or approve.css for the layout of their own page.
+
+   Fonts are in the package too (ui/cds/fonts: Geist and Geist Mono, SIL OFL,
+   see ui/cds/fonts/GEIST-OFL.txt). Nothing is loaded from anywhere else.
+
+   Only tokens here: no colour, font or corner is written out. */
+
+/* ---- words ---- */
+.strong { font-weight: 500; }
+.warn-text { color: var(--warn-fg); }
+.warn-line { display: block; color: var(--warn-fg); }
+/* a token that calls itself ADA, and the line that says so */
+.sus { color: var(--neg); font-weight: 600; }
+.sus-note { color: var(--neg); font: var(--type-small); font-weight: 500; }
+.pay-row .sus, .pay-row .sus-note { color: var(--dk-neg); }
+/* a message to be signed, shown whole and as it is */
+pre.msg { padding: var(--space-8) var(--space-10); font: var(--type-num-small); white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+
+/* ---- on the dark bar ---- */
+.slimbar { flex: none; }
+/* the network as a picker: its dot, then the system's select */
+.netpick { display: inline-flex; align-items: center; gap: var(--space-8); }
+/* "2 of 3": requests waiting for an answer */
+.queue { padding: 0 var(--space-8); background: var(--dk-2); border: 1px solid var(--dk-edge); border-radius: var(--radius-full); color: var(--dk-soft); font: var(--type-num-small); white-space: nowrap; }
+
+/* ---- inside a box ---- */
+/* a body, pairs or a note straight after a single row */
+.item + :is(.box-body, .pairs, .items, .box-note) { border-top: 1px solid var(--line-soft); }
+
+/* ---- one transaction of several, folded: its number, its title and what it takes; opened, the same boxes a single one has ---- */
+details.tx { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+details.tx > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); padding: .5625rem var(--space-16); }
+details.tx > summary::-webkit-details-marker { display: none; }
+details.tx[open] > summary { border-bottom: 1px solid var(--line); background: var(--surface-2); }
+details.tx > .tx-body { padding: var(--space-12); display: grid; gap: var(--space-12); background: var(--surface-2); }

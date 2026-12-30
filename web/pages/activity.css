@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* /activity: one box. The search and filters in its header, the line of
+   totals, then a dense table by day. A receipt opens in a sheet at the side
+   (kit.mjs sheet()). */
+
+.hx-tools { flex: 1; justify-content: flex-end; }
+.hx-search { flex: 0 1 16.25rem; min-width: 8.75rem; }
+.hx-filter-btn.on { border-color: var(--accent); color: var(--link); }
+.hx-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr)); gap: .625rem .75rem; align-items: end; padding: .75rem 1rem; border-bottom: 1px solid var(--line-soft); }
+.hx-clear { justify-self: start; height: 2rem; font-size: .8125rem; }
+.hx-sum { display: flex; flex-wrap: wrap; gap: 2px 1.5rem; padding: .5rem 1rem; color: var(--muted); border-bottom: 1px solid var(--line-soft); font-size: .75rem; }
+.hx-sum b { color: var(--fg); font-weight: 500; }
+.hx-sum b.pos { color: var(--pos); }
+.hx-list { min-width: 0; }
+.hx-table { min-width: 40rem; }
+.hx-table thead th { border-bottom: 1px solid var(--line-soft); }
+.hx-day th { background: var(--surface-2); border-top: 1px solid var(--line-soft); padding: .375rem 1rem; color: var(--muted); }
+.hx-table tbody:first-of-type .hx-day th { border-top: 0; }
+.hx-kind { width: 1%; white-space: nowrap; }
+.hx-what { max-width: 0; width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-what b { font-weight: 500; }
+.hx-where { max-width: 0; width: 22%; }
+.hx-where .clip { display: block; }
+.hx-amt small { display: block; font-size: .75rem; }
+.hx-out { width: 2.75rem; padding: 0 .5rem; text-align: center; }
+.hx-out a { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-md); color: var(--muted); }
+.hx-out a:hover { background: var(--btn-hover); color: var(--fg); }
+.hx-out svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.hx-pad { padding: .75rem 1rem; display: grid; gap: .625rem; font-size: .8125rem; }
+p.hx-pad { border-top: 1px solid var(--line-soft); }
+.hx-detail { padding: 0; }
+.hx-detail .receipt, .rc-window .receipt { border: 0; border-radius: 0; }
+@media (max-width: 56.25em) {
+  .hx-tools { justify-content: flex-start; }
+  .hx-search { flex-basis: 100%; }
+}
+@media (max-width: 37.5em) {
+  .hx-table { min-width: 0; }
+  .hx-when, .hx-where, .hx-table thead { display: none; }
+  .hx-table td { padding-left: .5rem; padding-right: .5rem; }
+  .hx-table td:first-child { padding-left: 1rem; }
+  .hx-what { width: auto; max-width: none; white-space: normal; overflow-wrap: anywhere; }
+  .hx-what .clip { white-space: normal; }
+  .hx-out { width: 2.25rem; padding: 0 .25rem; }
+}
+}
+
+/* Payment requests: what you are asked for, with Pay and Decline. */
+.hx-asks { display: grid; gap: .5rem; }
+.hx-asks:not(:empty) { padding: .75rem 1rem .25rem; }
+.hx-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0; }

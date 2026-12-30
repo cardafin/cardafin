@@ -1,0 +1,213 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Cardafin Design System: tokens.
+   Every value a page may use is declared here, once. A colour is written
+   light-dark(light, dark), so there is one line per token and no second
+   block to keep in step. The theme follows the system; set data-theme="light"
+   or data-theme="dark" on <html> to fix it. Put color-scheme on any element
+   to turn just that part.
+
+   Run `node check.mjs` after changing a colour: it measures every pair below
+   against WCAG 2 and fails on a miss. */
+
+@font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* The ADA sign. Geist has none, so each browser took it from a different font of its own.
+   These two hold that one sign, drawn from Geist's and Geist Mono's capital A (tools/build-symbols.py),
+   and are asked for first; unicode-range keeps them out of everything else. */
+@font-face { font-family: "CDS Symbols"; src: url("fonts/cds-symbols.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20B3; }
+@font-face { font-family: "CDS Symbols Mono"; src: url("fonts/cds-symbols-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20B3; }
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  /* ---- ground and surfaces ---- */
+  --bg: light-dark(#F6F8FA, #1C2128);            /* the page */
+  --surface: light-dark(#FFFFFF, #22272E);       /* a box, a field, a menu */
+  --surface-2: light-dark(#F6F8FA, #2A3038);     /* a box's header and footer bar, a hovered row */
+  --quiet: light-dark(#ECEFF3, #2A3038);         /* a neutral notice, a quiet box: stands off the page and off a box alike */
+
+  /* ---- lines ---- */
+  --line: light-dark(#D0D7DE, #444C56);          /* the border of a box and of a button */
+  --line-soft: light-dark(#E6EAEF, #373E47);     /* the hairline between rows */
+  --line-strong: light-dark(#868F99, #768390);   /* the border of a field: 3:1 on every surface */
+
+  /* ---- text ---- */
+  --fg: light-dark(#1F2328, #D5DEE8);            /* text */
+  --muted: light-dark(#59636E, #9AA7B5);         /* quiet text: labels, hints, captions */
+
+  /* ---- the one accent: steel blue ---- */
+  --accent: light-dark(#3A5BA0, #3F62AE);        /* fill of the primary button */
+  --accent-hover: light-dark(#33518F, #4A6DBA);
+  --accent-line: light-dark(#2F4C89, #5B7CC4);   /* border of an accent fill; the focus ring */
+  --accent-ui: light-dark(#3A5BA0, #5B7CC4);     /* marks and lines that must stand off the ground: switch, tab underline, selected row */
+  --accent-soft: light-dark(#DCE5F7, #2B3D66);   /* focus halo, selection */
+  --accent-tint: light-dark(#F1F5FD, #232D42);   /* ground of information, of a selected row */
+  --accent-edge: light-dark(#B6C6E8, #3B5083);   /* border on accent-tint */
+  --on-accent: light-dark(#FFFFFF, #FFFFFF);     /* text on accent */
+  --link: light-dark(#3A5BA0, #8FAAE4);
+  --link-hover: light-dark(#2A4580, #B1C5F0);
+  --focus: var(--accent-line);
+
+  /* ---- controls ---- */
+  --btn: light-dark(#F6F8FA, #2D333B);
+  --btn-hover: light-dark(#EFF2F5, #373E47);
+  --btn-on-bar: light-dark(#FFFFFF, #2D333B);    /* a button on a grey bar (a box's header or foot), where --btn would be the bar's own grey */
+
+  /* ---- meaning: each has a solid, a soft ground and that ground's border ---- */
+  --pos: light-dark(#1A7F37, #6BC46D);           /* money in, done, live. Text and marks */
+  --pos-soft: light-dark(#F0FAF2, #1F2D24);
+  --pos-line: light-dark(#A6D9B4, #2F5A38);
+  --warn: light-dark(#B47F00, #D9A93A);          /* a mark only (3:1): test network dot, waiting */
+  --warn-fg: light-dark(#7D4E00, #E6C36A);       /* take-care text */
+  --warn-soft: light-dark(#FFF8DC, #2E2A1B);
+  --warn-line: light-dark(#E6CF8B, #66551F);
+  --neg: light-dark(#CF222E, #F5776E);           /* went wrong, destructive. Text, marks and the danger fill */
+  --neg-soft: light-dark(#FFEBE9, #35211F);
+  --neg-line: light-dark(#FFC1BC, #6E3630);
+  --on-neg: light-dark(#FFFFFF, #1C2128);        /* text on a neg fill */
+
+  /* ---- marks: a token's square, a person's circle ---- */
+  --mark: light-dark(#57606A, #545D68);
+  --on-mark: light-dark(#FFFFFF, #FFFFFF);
+
+  /* ---- a chart's series, in this order. Each stands 3:1 off the page and off a box, and any two stay
+     apart for someone who sees no red, no green or no blue (check.mjs measures both). More than six
+     things: the rest are one series, "Other", in --muted. A series also has a label; colour never says it alone ---- */
+  --chart-1: light-dark(#3A5BA0, #7C9AD9);       /* steel blue: the first, or the only, series */
+  --chart-2: light-dark(#642F00, #FEC979);
+  --chart-3: light-dark(#AD735C, #BF7163);
+  --chart-4: light-dark(#2B99A3, #31CCA8);
+  --chart-5: light-dark(#928F12, #938F26);
+  --chart-6: light-dark(#4D3556, #ECD4FF);
+
+  /* ---- the chrome: the rail and the one dark row ("You pay"). Dark in both themes ---- */
+  --dk: light-dark(#1F242B, #161A20);
+  --dk-2: light-dark(#2D333B, #262C34);          /* an item of the rail, hovered or current */
+  --dk-line: light-dark(#30363D, #2D333B);
+  --dk-edge: light-dark(#444C56, #444C56);       /* border of a control on the chrome */
+  --dk-fg: light-dark(#FFFFFF, #FFFFFF);
+  --dk-soft: light-dark(#C9D1D9, #C9D1D9);       /* text of a rail item */
+  --dk-muted: light-dark(#9AA4B2, #9AA4B2);
+  --dk-accent: light-dark(#7C9AD9, #7C9AD9);     /* current item's edge, focus ring on the chrome */
+  --dk-link: light-dark(#A9C1F5, #A9C1F5);       /* a link on the chrome */
+  --dk-pos: light-dark(#3FB950, #3FB950);
+  --dk-warn: light-dark(#E3B341, #E3B341);
+  --dk-neg: light-dark(#FFA198, #FFA198);
+
+  /* ---- the network a page is on ---- */
+  --net-main: var(--pos);
+  --net-test: var(--warn);
+  --net-local: var(--line-strong);
+
+  /* ---- over the page ---- */
+  --float: light-dark(#1F242B, #373E47);         /* a toast, a tip: dark on a light page, raised on a dark one, so neither reads as a hole */
+  --float-edge: light-dark(#444C56, #545D68);
+  --scroll-shade: light-dark(rgba(31, 35, 40, .16), rgba(0, 0, 0, .45)); /* the edge of a table that goes on sideways */
+  --veil: light-dark(rgba(31, 35, 40, .5), rgba(10, 12, 16, .68));
+  --shadow-overlay: 0 8px 24px light-dark(rgba(31, 35, 40, .12), rgba(0, 0, 0, .4)); /* menus, windows, toasts. Nothing else has a shadow */
+
+  /* ---- type ---- */
+  --font-sans: "CDS Symbols", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "CDS Symbols Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --type-title: 600 1.25rem/1.625rem var(--font-sans);        /* the title of a page */
+  --type-heading: 600 1rem/1.375rem var(--font-sans);      /* a section */
+  --type-subhead: 600 .875rem/1.25rem var(--font-sans);      /* the title of a box */
+  --type-body: 400 .875rem/1.25rem var(--font-sans);
+  --type-compact: 400 .8125rem/1.125rem var(--font-sans);      /* notices, menus, dense tables */
+  --type-compact-medium: 500 .8125rem/1.125rem var(--font-sans); /* a toast, the words that open a fold */
+  --type-small: 400 .75rem/1rem var(--font-sans);        /* hints, captions */
+  --type-label: 600 .75rem/1rem var(--font-sans);        /* a column head, a stat's label */
+  --type-field: 600 .8125rem/1.125rem var(--font-sans);        /* the label of a field */
+  --type-control: 500 .875rem/1.125rem var(--font-sans);      /* the words on a button */
+  --type-control-sm: 500 .75rem/1rem var(--font-sans);   /* …on a small button, a segmented control, the network, a link in a box's header */
+  --type-dense: 400 .8125rem/1.25rem var(--font-sans);        /* a cell of a dense table */
+  --type-tag: 500 .75rem/1.125rem var(--font-sans);          /* a tag */
+  --type-brand: 600 .8125rem/1.25rem var(--font-sans);        /* the name in the rail, in capitals */
+  --type-mark-lg: 600 .875rem/1 var(--font-sans);         /* the letter in a large mark */
+  --type-mark: 600 .75rem/1 var(--font-sans);            /* the number of a step */
+  --type-mark-sm: 600 .6875rem/1 var(--font-sans);         /* the letter in a coin, in a person's circle */
+  --type-mark-xs: 600 .625rem/1 var(--font-sans);         /* …in a small one; the (i) */
+  --type-glyph: 400 1.125rem/1 var(--font-sans);           /* the × that closes a window */
+  --type-micro: 400 .6875rem/1rem var(--font-mono);        /* key hints, chart labels, counts */
+  --type-num-display: 500 1.875rem/2.25rem var(--font-mono);  /* the one number a screen is about */
+  --type-num-lg: 500 1.25rem/1.5rem var(--font-mono);       /* "You pay", an amount being typed */
+  --type-num-md: 400 1.125rem/1.5rem var(--font-mono);       /* a figure in a strip, a stat */
+  --type-num: 400 .875rem/1.25rem var(--font-mono);          /* an amount in a row, typed in a field */
+  --type-num-small: 400 .75rem/1rem var(--font-mono);    /* addresses, hashes */
+  --type-code: 400 .75rem/1.25rem var(--font-mono);
+  --type-code-inline: .92em;                           /* code among words: a little under the words around it */
+  --type-touch-input: max(1rem, 16px);                            /* what is typed in a field on a phone: under 16px, iOS zooms the page */
+
+  /* ---- space: a step is named for its size in px at the usual 16px text; all of them are rem, so they grow with the text ---- */
+  --space-2: .125rem;
+  --space-4: .25rem;
+  --space-6: .375rem;
+  --space-8: .5rem;     /* between controls in a row */
+  --space-10: .625rem;
+  --space-12: .75rem;   /* between things inside a box */
+  --space-14: .875rem;   /* the sides of a notice, of a figure in a strip */
+  --space-16: 1rem;   /* a box's padding; between boxes */
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;   /* the page's gutter */
+  --space-32: 2rem;   /* the foot of a page */
+  --row-pad: .5625rem;     /* above and below a row of a table or of pairs: with a 20px line, a 38px row */
+
+  /* ---- corners ---- */
+  --radius-sm: 4px;     /* small marks: a key hint, a token's square, inline code */
+  --radius-md: 6px;     /* everything else: boxes, buttons, fields, menus */
+  --radius-full: 999px; /* pills, dots, people */
+
+  /* ---- the height of a control ---- */
+  --control-sm: 1.75rem;     /* in a box's header, in a table row */
+  --control-md: 2rem;     /* the size of a control */
+  --control-lg: 2.5rem;     /* an amount field. Nothing else */
+  --control-touch: 2.75rem;  /* every control under a finger (pointer: coarse) */
+
+  --row-choice: 2.5rem;     /* a row you choose: a tab, a suggestion */
+
+  /* ---- measure ---- */
+  --rail-w: 14rem;
+  --head-h: 2.8125rem;         /* the header bar of a box or a window: 28px tools, 8px above and below, its line */
+  --topbar-h: 3.3125rem;       /* the header bar of a page */
+  --slimbar-h: 3rem;      /* the dark bar of a page with no rail */
+  --gutter: var(--space-24);
+  --page-wide: 77.5rem;    /* a page of boxes and tables */
+  --page-task: 62.5rem;    /* a task: send, make a token */
+  --page-column: 30.5rem;   /* one column: sign in, approve */
+
+  /* ---- motion: small and quick, or none ---- */
+  --dur-fast: 120ms;      /* a switch, a hover */
+  --dur: 200ms;           /* something arriving: a window, a toast */
+  --ease: cubic-bezier(.2, 0, 0, 1);
+
+  /* ---- layers: a window and a toast are in the browser's own top layer, above all of these ---- */
+  --z-header: 20;
+  --z-rail: 30;
+  --z-popover: 40;
+  --z-menu: 60;
+  --z-toast: 70;
+  --z-skip: 80;
+}
+
+@media (max-width: 56.25em) {
+  :root { --gutter: var(--space-16); }
+}
+
+/* "Increase contrast" is on: every edge reaches 3:1, quiet text 7:1, soft borders take their solid. */
+@media (prefers-contrast: more) {
+  :root {
+    --line: light-dark(#6E7781, #909DAB);
+    --line-soft: light-dark(#868F99, #768390);
+    --line-strong: light-dark(#4B535C, #B1BAC4);
+    --muted: light-dark(#414850, #C6CFD9);
+    --accent-edge: var(--accent-ui);
+    --dk-edge: light-dark(#8B949E, #8B949E);
+    --dk-line: light-dark(#6E7681, #6E7681);
+    --pos-line: var(--pos);
+    --warn-line: var(--warn-fg);
+    --neg-line: var(--neg);
+  }
+}

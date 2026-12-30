@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* The consent page of "Sign in with Cardafin": one box under the dark bar, no rail. */
+
+body.consent { background: var(--bg); min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+.consent-bar .brand { cursor: default; }
+.consent-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); width: min(100% - 2rem, 27.5rem); margin: 6vh auto 2rem; padding: 1rem; display: grid; gap: .75rem; align-content: start; align-self: start; font-size: .8125rem; }
+.consent-box h1 { font-size: 1rem; overflow-wrap: anywhere; }
+.consent-site { display: flex; align-items: center; gap: .625rem; min-width: 0; margin: -1rem -1rem 0; padding: .625rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.consent-site .avatar { width: 1.5rem; height: 1.5rem; font-size: .6875rem; }
+.consent-learn { border: 1px solid var(--line); border-radius: var(--radius-md); }
+.consent-learn > li { display: grid; gap: 2px; padding: .5625rem .75rem; border-top: 1px solid var(--line-soft); }
+.consent-learn > li:first-child { border-top: 0; }
+.consent-learn b { font-weight: 600; overflow-wrap: anywhere; font-size: .875rem; }
+.consent-learn span { color: var(--muted); font-size: .75rem; }
+.consent-learn .select { margin-top: .375rem; }
+.consent-not { color: var(--muted); }
+.consent-go { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; }
+.consent-err { color: var(--neg); }
+.consent-err:empty { display: none; }
+.consent-foot { color: var(--muted); font-size: .75rem; }

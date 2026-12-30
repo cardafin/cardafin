@@ -1,0 +1,145 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* Send, Receive, /pay and /@username: what these pages need beyond app.css. */
+
+/* ---- Send: the "New payment" box ---- */
+.sr-top:empty, .sr-acts:empty { display: none; }
+.sr-fields { gap: 1rem; }
+.sr-combo { position: relative; min-width: 0; }
+.sr-tobox { display: flex; align-items: center; gap: .5rem; height: 2rem; padding: 0 .625rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); cursor: text; }
+.sr-tobox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sr-to-mark { background: var(--line); color: transparent; }
+.sr-to-mark.on { background: var(--mark); color: var(--on-mark); }
+.sr-to { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-weight: 500; height: 1.875rem; padding: 0; }
+.sr-to::placeholder { font-weight: 400; color: var(--muted); }
+.sr-to-who { max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+.sr-to-who:empty { display: none; }
+#to-hint:empty { display: none; }
+#to-hint:not(:empty) + .sr-to-help { display: none; }
+.hint.err { color: var(--neg); }
+#to-own { max-width: 26.25rem; }
+
+
+/* how much, of what */
+#amounts { gap: .75rem; }
+.sr-row-amount { display: grid; gap: .375rem; min-width: 0; }
+.sr-amount-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sr-amount-box { flex: 1 1 13.75rem; display: flex; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); min-width: 0; }
+.sr-amount-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sr-amount { flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; padding: 0 .75rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; font-size: 1.25rem; border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.sr-amount::placeholder { color: var(--line-strong); opacity: 1; }
+.sr-amount-box > .sr-combo { flex: none; display: flex; }
+.sr-unit { padding: 0 .75rem; background: var(--btn); border: 0; border-left: 1px solid var(--line); border-radius: 0 5px 5px 0; display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; max-width: 12.5rem; }
+.sr-unit:hover { background: var(--btn-hover); }
+.sr-unit:focus-visible { outline-offset: -2px; }
+.sr-unit::after { content: ""; width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; flex: none; opacity: .8; }
+.sr-amount-box .sr-pop { left: auto; right: 0; width: max(100%, 16.25rem); }
+.btn.sr-max { height: 2.5rem; }
+.sr-under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .5rem; color: var(--muted); font-size: .75rem; }
+.sr-under .linkbtn { font-size: .75rem; }
+#add-token { font-size: .8125rem; align-self: flex-start; }
+
+/* From and Note, side by side */
+.sr-two { display: flex; flex-wrap: wrap; gap: 1rem; }
+.sr-two > * { flex: 1 1 12.5rem; }
+#from { gap: .375rem; }
+.sr-from-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .625rem; min-height: 2rem; padding: .25rem .625rem; background: var(--btn); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.sr-from-who { min-width: 0; }
+.sr-from-who b { font-weight: 500; }
+.sr-link { font-size: .75rem; }
+.sr-accts { border: 1px solid var(--line); border-radius: var(--radius-md); max-height: 15rem; overflow-y: auto; }
+.sr-acct { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .625rem; align-items: center; min-height: 2.25rem; padding: .25rem .625rem; border-top: 1px solid var(--line-soft); cursor: pointer; font-size: .8125rem; }
+.sr-acct:first-child { border-top: 0; }
+.sr-accts.closed .sr-acct { cursor: default; }
+.sr-acct input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.sr-acct .num { font-size: .75rem; text-align: right; }
+#form-error:not(:empty) { font-size: .8125rem; padding: .5rem .75rem; background: var(--neg-soft); border: 1px solid var(--neg-line); border-radius: var(--radius-md); }
+
+/* ---- Send: the Summary box and what is under it ---- */
+.split > .sr-side { position: sticky; top: 1rem; flex-basis: 17.5rem; }
+.sr-acts { display: grid; gap: 1rem; }
+.sr-also { font-family: var(--font-mono); }
+.sr-go { display: grid; gap: .5rem; }
+.sr-go .err:not(:empty) { font-size: .8125rem; padding: .5rem .75rem; background: var(--neg-soft); border: 1px solid var(--neg-line); border-radius: var(--radius-md); }
+#sign-status:empty { display: none; }
+#sign-status .linkbtn { font-size: .75rem; }
+
+/* review, and the receipt */
+.sr-check { display: grid; gap: 1rem; min-width: 0; }
+.receipt .rc-no { color: var(--muted); font-size: .75rem; }
+.receipt .line.rc-total { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.receipt .rc-split { color: var(--muted); margin-bottom: .375rem; font-size: .75rem; font-weight: 600; }
+.receipt .line .addr { max-width: 30ch; display: inline-block; }
+.receipt > .row.spread:first-child { background: var(--surface-2); border-bottom-color: var(--line); min-height: 2.8125rem; }
+.rc-modal .modal-body { padding: 0; }
+.rc-modal .receipt { border: 0; border-radius: 0; }
+.sr-dev { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .625rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: .8125rem; }
+.sr-elsewhere { padding: .625rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: .8125rem; }
+.sr-elsewhere summary { cursor: pointer; color: var(--link); font-weight: 500; }
+.sr-elsewhere[open] summary { margin-bottom: .5rem; }
+.sr-elsewhere .row { margin-top: .5rem; }
+.sr-elsewhere textarea { margin-top: .5rem; font-size: .75rem; }
+.sr-sentence { font-size: 1rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.sr-done-lead .box-body { gap: .375rem; }
+
+/* rows of "Sent lately" and "Received" */
+/* who, then the amount, then the day and the note under the name: read in that order */
+.item.sr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-12); }
+.item.sr-row > b { font-weight: 500; }
+.item.sr-row .amt b { font-weight: 400; }
+/* the row is a grid here: a share of an auto column is a share of itself, so the system's 70% limit is taken off */
+.item.sr-row .amt { max-width: none; }
+.item.sr-row .sub { grid-column: 1; color: var(--muted); font: var(--type-small); }
+.item.sr-row .status { justify-self: end; }
+
+
+/* ---- Receive ---- */
+.rv-main { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: flex-start; }
+.rv-qr { flex: 0 0 auto; width: min(100%, 12.5rem); }
+.rv-qr.sm { width: 8.25rem; }
+.rv-qr .skel.block { height: 12.5rem; }
+.sr-qr { width: 100%; padding: .625rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--on-accent); }
+.sr-qr svg { display: block; width: 100%; height: auto; }
+.rv-say { flex: 1 1 16.25rem; min-width: 0; display: grid; gap: .625rem; align-content: start; }
+.rv-name { font-size: 1.25rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.rv-lede { color: var(--muted); max-width: 52ch; font-size: .8125rem; }
+.rv-addr-box { display: grid; gap: .25rem; padding: .625rem .75rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.rv-addr { font-size: .75rem; line-height: 1.6; }
+.rv-into { justify-content: flex-start; }
+.rv-into .select { width: auto; flex: 1 1 15rem; max-width: 22.5rem; background-color: var(--surface); }
+.rv-ask { gap: .75rem; }
+.rv-ask > .field, .rv-ask > p { max-width: 26.25rem; }
+.rv-amount-row { display: flex; height: 2.5rem; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+.rv-amount-row:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.rv-sign { display: inline-flex; align-items: center; gap: .5rem; padding: 0 .75rem; background: var(--btn); border-left: 1px solid var(--line); font-weight: 600; }
+.rv-amount { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0 .75rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; font-size: 1.25rem; }
+.rv-amount::placeholder { color: var(--line-strong); opacity: 1; }
+.rv-ask-out { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: .75rem; border-top: 1px solid var(--line-soft); }
+.rv-particular { display: grid; gap: .5rem; justify-items: start; }
+.rv-particular form { display: grid; gap: .75rem; width: 100%; max-width: 26.25rem; }
+.rv-side { display: grid; gap: 1rem; }
+
+/* /@username, /pay and "nothing here": one box, in the middle */
+.pp { width: min(100%, 32.5rem); margin: 1.5rem auto 2rem; }
+.pp-head { justify-content: flex-start; flex-wrap: nowrap; padding-top: .625rem; padding-bottom: .625rem; }
+.pp-head h1 { overflow-wrap: anywhere; font-size: .875rem; }
+.pp-who { flex: 1; min-width: 0; display: grid; }
+.pp-line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.pp-line p { flex: 1 1 16.25rem; min-width: 0; }
+.pp-sum { display: flex; align-items: center; height: 2.5rem; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.pp-sum:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pp-sum input { flex: 1; min-width: 0; height: 2.375rem; border: 0; outline: 0; background: none; padding: 0 .75rem; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 500; }
+.pp-sum span { align-self: stretch; display: inline-flex; align-items: center; padding: 0 .75rem; background: var(--btn); border-left: 1px solid var(--line); font-weight: 600; }
+.pp .empty h1 { font-size: 1rem; }
+#ask-out .sr-qr { width: 10rem; }
+
+@media (max-width: 56.25em) {
+  .split > .sr-side { position: static; }
+  /* Checking on a narrow window: what you pay, and the button, come before the detail. */
+  .split > .sr-side.lead { order: -1; }
+  .rv-qr { width: 100%; max-width: 13.75rem; margin: 0 auto; }
+  .pp { margin-top: .5rem; }
+}
+.pp-asks { border-top: 0; }
+.pp-any { font-family: var(--font-sans) !important; font-size: .875rem !important; font-weight: 400 !important; color: var(--dk-soft); }

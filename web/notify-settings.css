@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* The "Payment emails" block (notify-settings.mjs). On the Profile page it wears that page's box;
+   anywhere else these few rules give it the same frame. */
+
+.ns { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); min-width: 0; overflow: hidden; }
+.ns > .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem .75rem; padding: .5rem 1rem; min-height: 2.8125rem; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.ns > .card-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .625rem; }
+.ns > .card-head h2 { font-size: .875rem; }
+.ns > .card-head .muted { font-size: .75rem; }
+.ns > .ns-body { padding: 1rem; display: grid; gap: .75rem; border-top: 0; font-size: .8125rem; }
+.ns-rest { display: grid; gap: 1rem; grid-template-columns: minmax(0, 13.75rem) minmax(0, 1fr); align-items: start; }
+.ns-rest.ns-off { opacity: .5; }
+.ns-ada { display: flex; align-items: center; gap: .5rem; }
+.ns-ada .num { color: var(--muted); }
+.ns-amount { max-width: 8.75rem; text-align: right; }
+.ns-wallets { display: grid; gap: .375rem; padding-top: .25rem; }
+.ns-status { font-size: .75rem; }
+@media (max-width: 40em) { .ns-rest { grid-template-columns: minmax(0, 1fr); } }

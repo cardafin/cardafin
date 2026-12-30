@@ -1,0 +1,152 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* /wallets and /wallet. Only what app.css does not have yet. */
+
+/* ---- /wallets: the list and the main pane ------------------------------ */
+.wl-list .item { padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.wl-main > .box-body > .row > h2 { font: var(--type-subhead); }
+
+.wl-total { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.wl-total b { font-size: 1.875rem; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
+.wl-figs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .875rem 2.25rem; }
+.wl-fig { background: none; border: 0; padding: 0; text-align: left; color: inherit; }
+.wl-fig > span { text-transform: none; }
+.wl-fig > b { font-size: 1.125rem; }
+.wl-figs.small .wl-fig > b { font-size: 1rem; }
+button.wl-fig:hover > b { color: var(--link); }
+.wl-which { margin-left: auto; }
+.wl-more { align-self: center; }
+.wl-aside { font-size: .875rem; font-weight: 400; }
+.wl-say { max-width: 110ch; }
+.wl-fine { font-size: .84375rem; }
+
+/* needs a look */
+.wl-looks { border-top: 1px solid var(--line); }
+.wl-look { display: grid; grid-template-columns: .5625rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: .875rem 0; border-bottom: 1px solid var(--line); }
+.wl-look:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* the graph */
+.wl-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .375rem .625rem; }
+.wl-chart-y { display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-size: .75rem; color: var(--muted); margin: -.5rem 0; }
+.wl-chart-plot { height: 15rem; min-width: 0; }
+.wl-chart-plot svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.wl-chart-plot .axis { stroke: var(--line); stroke-width: 1; }
+.wl-chart-plot .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.wl-chart-plot .ar { fill: var(--surface-2); }
+.wl-chart-x { grid-column: 2; display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+.wl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .625rem; }
+.wl-chip { display: inline-flex; align-items: center; gap: .5rem; padding: 2px .25rem 2px .625rem; background: var(--surface-2); }
+.wl-chip i { width: .875rem; height: .1875rem; }
+.wl-chip .close { font-size: 1.0625rem; }
+
+/* lately */
+.wl-late { display: grid; grid-template-columns: 4.5rem minmax(0, 1.3fr) minmax(0, 1fr) 8.25rem; }
+.wl-late .stack { justify-items: end; }
+
+/* coins on the left, token cards on the right */
+.wl-hold { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 2.75rem; align-items: start; }
+.wl-coin .stack { justify-items: end; }
+.wl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .75rem; }
+.wl-card { position: relative; display: grid; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); color: var(--fg); font-weight: 400; text-align: left; min-width: 0; }
+.wl-card > .clip { padding: .4375rem .5625rem; font-size: .875rem; }
+.wl-card:hover { border-color: var(--line-strong); text-decoration: none; }
+.wl-card.more { place-items: center; min-height: 5rem; color: var(--link); font-weight: 600; }
+.wl-card small { padding: 0 .5625rem .5rem; color: var(--muted); }
+.wl-badge { position: absolute; top: .375rem; right: .375rem; background: var(--dk); color: var(--dk-fg); font-size: .6875rem; padding: 0 .375rem; border-radius: 8px; }
+.wl-apart { flex-direction: row; align-items: center; justify-content: space-between; }
+.wl-addr td { white-space: nowrap; }
+.wl-fund { display: grid; grid-template-columns: minmax(0, 3fr) minmax(5.625rem, 1fr) minmax(5.625rem, 1fr) auto; gap: .625rem; }
+
+.wallet-ic { width: 1.625rem; height: 1.625rem; }
+
+@media (max-width: 56.25em) {
+  .wl-hold { grid-template-columns: minmax(0, 1fr); }
+  .wl-look { grid-template-columns: .5625rem minmax(0, 1fr); }
+  .wl-look .btn { grid-column: 2; justify-self: start; }
+  .wl-late { grid-template-columns: 3.25rem minmax(0, 1fr) auto; }
+  .wl-late > :nth-child(3) { display: none; }
+  .wl-fund { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wl-which { margin-left: 0; }
+}
+
+/* ---- /wallet: the wallets as tabs, the wallet's box with its accounts, and the boxes of one account ---- */
+.wp-tabs { padding: 0; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+.wp-tab { gap: .5rem; white-space: nowrap; }
+.wp-tab .num { font-size: .75rem; font-weight: 400; color: var(--muted); }
+.wp-about { padding: .75rem 1rem; display: grid; gap: 2px; border-bottom: 1px solid var(--line-soft); }
+.wp-about input { margin-top: .5rem; }
+.wp-total { display: flex; align-items: center; gap: .625rem; flex-wrap: wrap; }
+.wp-total b { font-size: 1.25rem; font-weight: 500; }
+.wp-cur { height: 1.75rem; font-size: .75rem; padding: 0 1.5rem 0 .5rem; }
+.wp-pencil { background: none; border: 0; border-radius: var(--radius-md); padding: .375rem; color: var(--muted); line-height: 0; }
+.wp-pencil:hover { background: var(--btn-hover); color: var(--fg); }
+.wp-pencil svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.coinline { display: flex; flex-wrap: wrap; gap: 0 .875rem; font-size: .75rem; color: var(--muted); }
+.wp-watch { margin-left: .5rem; font-weight: 400; }
+.wp-none { padding: .75rem 1rem; }
+.wp-side .items { border-top: 1px solid var(--line-soft); }
+
+.wp-title { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; }
+.wp-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; }
+.wp-amount > b { font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
+.wp-coin { color: var(--fg); font-weight: 400; font-size: .8125rem; }
+.wp-fine { font-size: .75rem; }
+.wp-note { padding: .625rem 1rem; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: .75rem; display: grid; gap: .375rem; }
+.wp-said:empty { display: none; }
+.wp-said { font-size: .8125rem; }
+.wp-pad { padding: .75rem 1rem; font-size: .8125rem; }
+.wp-hint { display: none; }
+html:not([data-details="on"]) .wp-hint { display: block; }
+
+.wp-kinds { display: grid; min-width: 0; }
+.wp-kind { display: grid; grid-template-columns: minmax(10.625rem, 1fr) minmax(9.375rem, 18.125rem) 3.5rem 5.75rem 5.75rem; gap: 0 .75rem; align-items: center; padding: .4375rem 0; border-top: 1px solid var(--line-soft); font-size: .8125rem; }
+.wp-kind.head { border-top: 0; border-bottom: 1px solid var(--line-soft); color: var(--muted); font-size: .75rem; font-weight: 600; padding: 2px 0 .375rem; }
+.wp-kind.head + .wp-kind { border-top: 0; }
+.wp-kind > .num, .wp-kind .at-end { text-align: right; }
+.wp-kind.stake { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 1.5rem; }
+.wp-kind-name { background: none; border: 0; padding: 0; text-align: left; display: block; color: inherit; min-width: 0; }
+.wp-kind-name b { font-weight: 500; }
+.wp-kind-name small { display: block; }
+.wp-strip { display: flex; gap: 1px; min-width: 0; }
+.wp-strip i { flex: 1 1 .625rem; max-width: .75rem; min-width: .375rem; height: .5625rem; border: 1px solid var(--line); border-radius: 1px; background: var(--surface); }
+.wp-strip .money { background: var(--accent); border-color: var(--accent); }
+.wp-strip .used { background: var(--line); border-color: var(--line); }
+.wp-strip .next { background: var(--pos-soft); border: 1.5px solid var(--pos); }
+.wp-strip.big { display: flex; gap: 0; margin: .25rem 0 .625rem; }
+.wp-strip.big i { flex: 1; height: 1rem; }
+.wp-filter { margin-bottom: .5rem; }
+.wp-filter .row { flex: 0 1 18.75rem; }
+.wp-cells { margin-bottom: .625rem; }
+.wp-cells.scrolls { max-height: 15.5rem; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-md); padding: .1875rem; }
+.wp-cells [aria-pressed="true"] { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+.wp-picked { display: grid; gap: .375rem; margin-bottom: .625rem; }
+.wp-kv { grid-template-columns: minmax(6rem, auto) minmax(0, 1fr); gap: 0 1rem; font-size: .8125rem; }
+.wp-kv dt, .wp-kv dd { padding: .4375rem 0; border-top: 1px solid var(--line-soft); }
+
+.wp-coinrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(5.625rem, 22%); }
+.wp-coinname { display: inline-flex; gap: .625rem; align-items: baseline; color: var(--fg); font-weight: 400; text-align: left; }
+.wp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: .625rem; }
+.wp-cards .wl-card b { padding: .375rem .5rem 0; font-size: .8125rem; }
+
+/* Where the rail and the wallet's list leave the account little room, the address map drops its
+   strip of squares, as it does on a phone. */
+@media (max-width: 73.75em) {
+  .wp-kind { grid-template-columns: minmax(0, 1fr) 3.25rem 4.75rem 5.25rem; }
+  .wp-kind > :nth-child(2):not(.num) { display: none; }
+  .wp-kind.head > :nth-child(2) { display: none; }
+  .wp-kind.stake { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .wp-kind.stake > :nth-child(2) { display: block; }
+}
+@media (max-width: 56.25em) {
+  .wp-coinrow { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .wp-coinrow > :last-child { display: none; }
+}
+
+/* A wallet with nothing in it yet: one line, one button. */
+.wl-first { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .625rem 1rem; }
+.wl-first p { margin: 0; }
+
+/* Wallets cardafin has no proof of: listed apart, under their own small heading. */
+.wl-watched { display: flex; align-items: baseline; gap: .5rem; padding: .5rem 1rem; border-bottom: 1px solid var(--line-soft); font-size: .75rem; background: var(--surface-2); }
+.wp-nokey { display: grid; gap: .5rem; justify-items: start; }

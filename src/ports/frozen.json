@@ -1,0 +1,33 @@
+{
+  "note": "Regenerate with `node scripts/freeze-ports.mjs`. A diff here is a contract change.",
+  "ports": {
+    "accounts.ts": "cfe91c4ffc1f8d63",
+    "asset-info.ts": "f864ccf23d37abb4",
+    "chain.ts": "c8bed8ffe4f27882",
+    "challenges.ts": "7157ad370ed2a535",
+    "clock.ts": "53db82fbd89f26b6",
+    "contracts.ts": "33dfb804e2e0fdcd",
+    "database.ts": "e9903a4c60083e51",
+    "executor.ts": "50ddb8b01cd03bff",
+    "explorer.ts": "5b88a1b461375718",
+    "funds.ts": "6156ee9868914c34",
+    "identity.ts": "10f2bf89c736b9e5",
+    "index.ts": "c2168c66d612c19a",
+    "keys.ts": "2e1597e642de5c51",
+    "limits.ts": "b79a05978f55b441",
+    "logger.ts": "dec552918481cd91",
+    "mailer.ts": "418ee8bc808494f7",
+    "oauth.ts": "b68e56d81aa22e2a",
+    "payment-events.ts": "b7f677657ef54532",
+    "payments.ts": "015fee13fbdb1d9a",
+    "people.ts": "e15bcec13031e4d9",
+    "policies.ts": "5117c5a45849bb30",
+    "provider.ts": "8da15dd6ec333571",
+    "rates.ts": "f7f0a3ea9e83d841",
+    "secrets.ts": "40c89bf0df8b6eda",
+    "sessions.ts": "e5b05d928c5fbfb5",
+    "stake.ts": "92ce888057800f36",
+    "submit.ts": "62d9d3ebebacebcb",
+    "ties.ts": "589ddb03ddb23fda"
+  }
+}

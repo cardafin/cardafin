@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* /testnet, the test network's harness. DEVELOPMENT ONLY: never published (site.ts, DEV_ONLY_FILES).
+   Everything else on the page is app.css; these are the few things only this page has. */
+.tn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.875rem, 1fr)); gap: .5rem; }
+.tn-result { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tn td small { display: block; color: var(--muted); }
+.tn td.nw { white-space: nowrap; }
+.tn tr.sub > td { padding: 0; background: var(--surface-2); }
+.tn-drawer { max-height: 26.25rem; overflow: auto; }
+.tn-key { display: flex; gap: .375rem; align-items: center; min-width: 0; }
+.tn-key .mono { max-width: 4rem; color: var(--muted); font-size: .75rem; }
+.tn-chips { display: flex; flex-wrap: wrap; gap: .25rem; }
+.tn-who { display: flex; align-items: center; gap: .625rem; }

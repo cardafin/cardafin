@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test network · cardafin</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<script src="/cds/theme.js"></script>
+<link rel="stylesheet" href="/cds/tokens.css">
+<link rel="stylesheet" href="/cds/cds.css">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/pages/testnet.css">
+<script src="/cds/cds.js" defer></script>
+<script type="module" src="/testnet.mjs"></script>
+</head>
+<body>
+<!-- The harness, written out here and moved into the page's frame by testnet.mjs (shell.mjs draws the frame). -->
+<div class="view tn" id="harness" hidden>
+  <div class="row">
+    <h1 class="grow">Test network <span class="tag warn">Development only</span></h1>
+    <button class="btn primary" type="button" id="next-epoch">Next epoch</button>
+    <button class="btn" type="button" id="reset">Reset network</button>
+  </div>
+  <p class="muted">In memory; nothing reaches a real chain. Every transaction is in the <a href="/explorer">explorer</a>.</p>
+
+  <div class="strip" id="stats"></div>
+
+  <section class="box">
+    <div class="box-head"><h2>Users</h2><span class="muted small">Every profile on this console, with its emails (only this page lists them).</span></div>
+    <div class="scroll" id="users"></div>
+  </section>
+
+  <section class="box">
+    <div class="box-head"><h2>Test wallets</h2><span class="muted small">Public side only; the recovery phrases stay in the extension. Copy an account key (<code>acct_xvk1…</code>) and paste it on a profile to watch that account.</span></div>
+    <div class="scroll" id="wallets"></div>
+  </section>
+
+  <div class="cols">
+    <section class="box">
+      <div class="box-head"><h2>Send funds</h2><span class="muted small">To any address of any test wallet, by its path, or paste an address.</span></div>
+      <form class="box-body" id="fund-form">
+        <div class="tn-row">
+          <label class="field"><span class="label">Wallet</span><select class="select" id="f-wallet"></select></label>
+          <label class="field"><span class="label">Account</span><input class="input" id="f-account" type="number" min="0" max="3" value="0"></label>
+          <label class="field"><span class="label">Kind</span><select class="select" id="f-kind"><option value="base">Base</option><option value="enterprise">Enterprise</option></select></label>
+          <label class="field"><span class="label">Chain</span><select class="select" id="f-role"><option value="external">Receive (0)</option><option value="internal">Change (1)</option></select></label>
+          <label class="field"><span class="label">Index</span><input class="input" id="f-index" type="number" min="0" max="1000" value="0"></label>
+        </div>
+        <label class="field"><span class="label">…or an address</span><input class="input mono" id="f-address" placeholder="addr_test1… (leave empty to use the path above)"></label>
+        <div class="tn-row">
+          <label class="field"><span class="label">ADA</span><input class="input" id="f-ada" type="number" min="0" step="0.000001" value="25"></label>
+          <label class="field"><span class="label">Token</span><select class="select" id="f-token"><option value="">None</option></select></label>
+          <label class="field"><span class="label">Token amount</span><input class="input" id="f-qty" type="number" min="0" value="100"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="f-nft"> Also mint a new one-of-a-kind test token to it</label>
+        <div class="row">
+          <button class="btn primary sm" type="submit">Send</button>
+          <button class="btn danger sm" type="button" id="empty">Empty this address</button>
+        </div>
+        <p class="note mono small tn-result" id="fund-result" hidden></p>
+      </form>
+    </section>
+    <section class="box">
+      <div class="box-head"><h2>Delegate</h2><span class="muted small">Harness power: no signature. On the profile side, the stake key has to sign.</span></div>
+      <form class="box-body" id="delegate-form">
+        <div class="tn-row">
+          <label class="field"><span class="label">Wallet</span><select class="select" id="d-wallet"></select></label>
+          <label class="field"><span class="label">Account</span><input class="input" id="d-account" type="number" min="0" max="3" value="0"></label>
+          <label class="field"><span class="label">Pool</span><select class="select" id="d-pool"></select></label>
+        </div>
+        <div class="row"><button class="btn primary sm" type="submit">Apply</button></div>
+        <p class="note mono small tn-result" id="delegate-result" hidden></p>
+      </form>
+      <div class="box-body">
+        <h3>Hidden on purpose</h3>
+        <p class="muted small">What wallet management has to find.</p>
+        <div class="stack tight" id="notes"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="box">
+      <div class="box-head"><h2>Mint a token</h2><span class="muted small">A new token, or more of one minted here before (same ticker, same policy). The faucet pays the ADA it travels with.</span></div>
+      <form class="box-body" id="mint-form">
+        <div class="tn-row">
+          <label class="field"><span class="label">Kind</span><select class="select" id="m-kind"><option value="token">Token</option><option value="nft">One of a kind</option></select></label>
+          <label class="field"><span class="label">Name</span><input class="input" id="m-name" maxlength="32" value="HarnessCoin" required></label>
+          <label class="field" data-token-only><span class="label">Ticker</span><input class="input" id="m-ticker" maxlength="9" value="HRN"></label>
+        </div>
+        <div class="tn-row" data-token-only>
+          <label class="field"><span class="label">Decimals</span><input class="input" id="m-decimals" type="number" min="0" max="12" value="2"></label>
+          <label class="field"><span class="label">Quantity</span><input class="input" id="m-qty" type="number" min="0" step="any" value="10000"></label>
+          <label class="field"><span class="label">ADA with it</span><input class="input" id="m-ada" type="number" min="0" step="0.1" value="2"></label>
+        </div>
+        <div class="tn-row">
+          <label class="field"><span class="label">To wallet</span><select class="select" id="m-wallet"></select></label>
+          <label class="field"><span class="label">Account</span><input class="input" id="m-account" type="number" min="0" max="3" value="0"></label>
+        </div>
+        <label class="field"><span class="label">…or an address</span><input class="input mono" id="m-address" placeholder="addr_test1… (empty: the wallet's receive address 0)"></label>
+        <div class="row"><button class="btn primary sm" type="submit">Mint</button></div>
+        <p class="note mono small tn-result" id="mint-result" hidden></p>
+      </form>
+    </section>
+    <section class="box">
+      <div class="box-head"><h2>Latest transactions</h2><a href="/explorer">Everything in the explorer</a></div>
+      <div class="items" id="txs"></div>
+    </section>
+  </div>
+
+  <section class="box">
+    <div class="box-head"><h2>Stake pools</h2></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Pool</th><th>Margin</th><th>Fixed cost</th><th>Pledge</th><th>Saturation</th><th>Test delegators</th><th>Status</th></tr></thead>
+      <tbody id="pools"></tbody>
+    </table></div>
+  </section>
+
+  <section class="box">
+    <div class="box-head"><h2>Try it end to end</h2></div>
+    <div class="box-body"><div class="cols">
+      <div class="box quiet"><div class="box-body"><b>1. Pick a wallet</b><span class="muted small">In the Cardafin Web Wallet popup, switch to Grace, Heidi or Ivan (or any of the ten).</span></div></div>
+      <div class="box quiet"><div class="box-body"><b>2. Add it</b><span class="muted small">On your profile, "Add a wallet": connect (sharing the account keys), sign the link message.</span></div></div>
+      <div class="box quiet"><div class="box-body"><b>3. Manage</b><span class="muted small">Open the wallet: paths, hidden funds, the gap scan, pools.</span></div></div>
+      <div class="box quiet"><div class="box-body"><b>4. Change the chain</b><span class="muted small">Send funds here to any index, move to the next epoch, and reload.</span></div></div>
+      <div class="box quiet"><div class="box-body"><b>5. Pay someone</b><span class="muted small">With two profiles, Send to @username: the wallet signs, and the transaction shows up here and in the explorer.</span></div></div>
+    </div></div>
+  </section>
+</div>
+</body>
+</html>

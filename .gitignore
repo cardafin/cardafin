@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.tools/
+.data/
+upload/
+coverage/
+e2e/artifacts/
+.env
+.env.*
+!.env.example
+AGENTS.md
+CLAUDE.md
+.claude/
+.wrangler/
+.DS_Store
+*.log
+.tsbuildinfo

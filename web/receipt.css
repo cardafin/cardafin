@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* What the receipt adds to .receipt in app.css. Loaded by receipt.mjs, so
+   any page that shows a receipt has it. */
+
+.receipt .rc-title { font-size: 1rem; }
+.receipt .rc-no { color: var(--link); }
+.receipt > .row.spread { align-items: flex-start; flex-wrap: nowrap; }
+.receipt .parties b { overflow-wrap: anywhere; }
+.receipt .rc-sub { overflow-wrap: anywhere; }
+/* What was paid for reads as text, not as a label; the total sits under a solid rule. */
+.receipt .rc-items .line span:first-child { color: var(--fg); }
+.receipt .rc-items .line + .line { margin-top: .5rem; }
+/* A long note wraps; the amount beside it stays whole, on one line. */
+.receipt .rc-items .line > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.receipt .rc-items .line > .num { flex: none; white-space: nowrap; }
+.receipt .rc-items .total { border-top: 1px solid var(--line-strong); margin-top: .625rem; padding-top: .625rem; }
+.receipt .rc-items .total .num { font-size: .875rem; font-weight: 600; }
+.receipt .line small { display: block; color: var(--muted); font-size: .875rem; }
+.receipt .line .num { overflow-wrap: anywhere; min-width: 0; }
+.receipt .rc-rewards .line + .line { margin-top: .625rem; }
+
+/* In a window the slip fills it: the window is its border. */
+.rc-window .modal-body { padding: 0; }
+.rc-window .receipt { border: 0; }
+.rc-window .rc-wait { padding: 1.125rem; }
+.rc-window { width: min(100%, 27.5rem); }

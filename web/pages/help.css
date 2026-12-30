@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* /help: the search box and the questions in one box, the tour or one answer
+   in the box beside it. What an answer looks like is in app.css (.help-answer),
+   because the "?" side sheet shows the same answer on any page. */
+
+.help { display: grid; grid-template-columns: minmax(13.75rem, 17.5rem) minmax(0, 1fr); gap: 1rem; align-items: start; padding-bottom: 2rem; }
+.help-side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); display: flex; flex-direction: column; }
+.help-search { padding: .75rem; border-bottom: 1px solid var(--line); background: var(--surface-2); display: flex; gap: .5rem; }
+.help-search .find { flex: 1; min-width: 0; background: var(--surface); }
+.help-search input::-webkit-search-cancel-button { cursor: pointer; }
+.help-all { display: none; }
+.help-list { overflow-y: auto; padding: .25rem 0 .5rem; }
+.help-group { padding: .375rem 1rem; color: var(--muted); font-size: .75rem; font-weight: 600; background: var(--surface-2); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); margin: .25rem 0; }
+.help-q { display: block; padding: .3125rem 1rem; color: var(--fg); font-size: .8125rem; line-height: 1.4; }
+.help-q:hover { background: var(--surface-2); text-decoration: none; color: var(--fg); }
+.help-q:focus-visible { outline-offset: -2px; }
+.help-q[aria-current="true"] { background: var(--accent-tint); box-shadow: inset 2px 0 0 var(--accent-ui); font-weight: 600; }
+.help-tour-link { font-weight: 600; padding-top: .4375rem; padding-bottom: .4375rem; }
+.help-none { padding: .625rem 1rem; color: var(--muted); font-size: .8125rem; }
+
+.help-article { padding: 1.25rem 1.5rem 2rem; display: grid; gap: 1rem; align-content: start; }
+.help-article:focus { outline: none; }
+.help-article > * { max-width: 47.5rem; width: 100%; }
+.help-back { font-size: .8125rem; font-weight: 500; }
+
+/* the tour: six living pictures, each with the line that tells it; then eight small ones */
+.help-article > .help-tour { max-width: 67.5rem; }
+.help-tour { display: grid; gap: 1.25rem; }
+.help-tour-head { display: grid; gap: .25rem; }
+.help-tour-head h1 { font-size: 1.5rem; }
+.help-films, .help-know { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.help-films { grid-template-columns: repeat(auto-fit, minmax(min(21.25rem, 100%), 1fr)); }
+.help-know { grid-template-columns: repeat(auto-fit, minmax(min(13.125rem, 100%), 1fr)); gap: .75rem; }
+.help-film, .help-little { display: grid; align-content: start; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; min-width: 0; }
+.help-film-cap { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem 1rem 0; border-top: 1px solid var(--line-soft); }
+.help-film-text { min-width: 0; display: grid; gap: 2px; }
+.help-step-n { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 .8125rem var(--font-sans); flex: none; }
+.help-film h2 { font-size: 1rem; }
+.help-film > .help-go { padding: .625rem 1rem .875rem 3.25rem; }
+.help-sec { font-size: 1rem; margin-top: .5rem; }
+.help-little { position: relative; }
+.help-little:hover { border-color: var(--line-strong); }
+.help-little-cap { padding: .625rem .875rem .75rem; border-top: 1px solid var(--line-soft); display: grid; gap: 2px; }
+.help-little h3 { font-size: .875rem; }
+.help-little h3 a { color: var(--fg); }
+.help-little h3 a::after { content: ""; position: absolute; inset: 0; }
+.help-little p { color: var(--muted); font-size: .8125rem; }
+.help-little .lv-pause { z-index: 1; }
+.help-after { color: var(--muted); font-size: .8125rem; }
+
+@media (max-width: 56.25em) {
+  .help { grid-template-columns: minmax(0, 1fr); }
+  .help-side { position: static; max-height: none; }
+  .help-all { display: inline-flex; flex: none; }
+  .help-list { display: none; max-height: 60vh; }
+  .help-side.open .help-list { display: block; }
+  .help-search { border-bottom: 0; }
+  .help-side.open .help-search { border-bottom: 1px solid var(--line); }
+  .help-article { padding: 1rem 1rem 1.5rem; }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cardafin",
+  "short_name": "cardafin",
+  "description": "Pay for practically nothing, and use tested contracts, on Cardano.",
+  "start_url": "/pay",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#1456f0",
+  "icons": [{ "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
+  "shortcuts": [
+    { "name": "Pay", "url": "/pay" },
+    { "name": "Contract factory", "url": "/contracts" }
+  ]
+}

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardafin · The financial operating system, built on Cardano</title>
+<meta name="description" content="Every wallet, payment, token and contract under one name. Open source. Self-host it today; Cardafin Cloud is coming soon.">
+<meta name="theme-color" content="#1F242B">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cardafin.com/">
+<meta property="og:title" content="Cardafin · The financial operating system, built on Cardano">
+<meta property="og:description" content="Every wallet, payment, token and contract under one name. Self-host it today; Cardafin Cloud is coming soon.">
+<meta property="og:image" content="https://cardafin.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cardafin.com/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="cds/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cds/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cds/tokens.css">
+<link rel="stylesheet" href="cds/cds.css">
+<link rel="stylesheet" href="landing.css">
+<script src="cds/cds.js" defer></script>
+<script src="landing.js" defer></script>
+</head>
+<body>
+<a class="sr-only skip" href="#main">Skip to the page</a>
+
+<header class="slimbar top">
+  <a class="brand" href="/"><img src="mark.svg" alt="">Cardafin</a>
+  <nav class="top-nav" aria-label="On this page">
+    <a href="#inside">What is inside</a>
+    <a href="#products">Web Wallet</a>
+    <a href="#run">Self-host</a>
+    <a href="#status">Status</a>
+  </nav>
+  <div class="top-end">
+    <a class="btn sm" href="https://github.com/cardafin/cardafin"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.4c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2"/></svg>GitHub</a>
+    <a class="btn sm primary" href="https://github.com/cardafin/cardafin/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= hero ================= -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-top on-dk">
+    <div class="hero-lead">
+      <p class="plate"><span><i class="dot warn"></i>Cloud <b>coming soon</b></span><span><i class="dot"></i>Self-host <b>today</b></span></p>
+      <h1 id="hero-h">The financial operating system, built on&nbsp;Cardano.</h1>
+      <p class="hero-sub">Every wallet, payment, token and contract, under one name. Your keys stay in your own wallet.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="https://github.com/cardafin/cardafin/releases/latest"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>Download</a>
+        <a class="btn" href="#products">Get the Web Wallet</a>
+        <a class="btn" href="https://github.com/cardafin/cardafin">View on GitHub</a>
+      </div>
+    </div>
+    <dl class="spec" aria-label="In short">
+      <div><dt>Licence</dt><dd>Apache 2.0</dd></div>
+      <div><dt>Custody</dt><dd>None. Your wallet signs.</dd></div>
+      <div><dt>Wallets</dt><dd>Cardafin, Lace, Eternl</dd></div>
+      <div><dt>Contracts</dt><dd>Six, Plutus V3</dd></div>
+      <div><dt>Runs on</dt><dd>Node 24 or Docker</dd></div>
+    </dl>
+  </div>
+
+  <!-- The product, drawn with its own design system. A picture: nothing in it can be pressed. -->
+  <div class="wrap stage">
+    <figure class="shot" role="img" aria-label="Cardafin's home page: a total of 9,932.75 ADA across three wallets, a table of coins and tokens, and recent payments. Beside it the Cardafin Web Wallet asks before it signs a payment of 25 ADA to @ben.">
+      <div class="shot-in" aria-hidden="true" inert>
+        <div class="chrome"><i></i><i></i><i></i><span class="chrome-url"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z"/></svg>cardafin.com</span></div>
+        <div class="app">
+          <div class="rail">
+            <div class="rail-top"><span class="brand"><img src="mark.svg" alt="">Cardafin</span></div>
+            <div class="rail-body">
+              <nav><a aria-current="page">Home</a><a>Send</a><a>Receive</a><a>Activity</a><a>People</a></nav>
+              <div class="rail-group">Build</div>
+              <nav><a>Tokens</a><a>Contracts</a><a>Developers</a><a>Explorer</a></nav>
+              <div class="rail-foot"><span class="net test">Preprod</span><span class="status"><i class="dot"></i><span class="num">Block <span data-block>2,163,000</span></span></span></div>
+            </div>
+          </div>
+          <div class="frame">
+            <div class="topbar">
+              <div class="crumb"><b>Home</b></div>
+              <span class="find"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="muted">Pay or find a person, address, token</span></span>
+              <div class="right"><span class="btn primary">Send</span><span class="btn">Receive</span><span class="btn">Request</span><span class="avatar lg">M</span></div>
+            </div>
+            <div class="work">
+              <div class="strip">
+                <div class="lead"><div class="strip-label">Total, 3 wallets</div><div class="strip-value">₳<span data-total>9,932.75</span></div><div class="strip-note num">≈ $<span data-fiat>3,781</span></div></div>
+                <div><div class="strip-label">You can send</div><div class="strip-value">₳<span data-usable>9,922.78</span></div><div class="strip-note">₳9.97 stays with tokens</div></div>
+                <div><div class="strip-label">Staked</div><div class="strip-value">100%</div><div class="strip-note">4 pools</div></div>
+                <div><div class="strip-label">Rewards</div><div class="strip-value">₳4.10</div><div class="strip-note"><span class="shot-link">Take rewards</span></div></div>
+              </div>
+              <div class="split">
+                <div class="box side">
+                  <div class="box-head"><h3>Recent activity</h3><span class="shot-link">View all</span></div>
+                  <div class="items" data-feed>
+                    <div class="item"><span class="tag good">In</span><span class="what"><span>Café customer 3</span><span>10:55</span></span><span class="amt pos">+₳10.00</span></div>
+                    <div class="item"><span class="tag">Out</span><span class="what"><span>@judy</span><span>09:39 · Rent share</span></span><span class="amt">-₳100.00</span></div>
+                    <div class="item"><span class="tag warn">Reward</span><span class="what"><span>Staking rewards</span><span>Yesterday</span></span><span class="amt pos">+₳4.10</span></div>
+                    <div class="item"><span class="tag good">In</span><span class="what"><span>@ivan</span><span>Yesterday · Lunch</span></span><span class="amt pos">+₳14.50</span></div>
+                    <div class="item"><span class="tag good">In</span><span class="what"><span>Café customer 1</span><span>Yesterday</span></span><span class="amt pos">+₳17.50</span></div>
+                  </div>
+                </div>
+                <div class="box lead">
+                  <div class="box-head"><h3>Holdings</h3><div class="tools"><div class="seg"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Coins</button><button type="button" aria-pressed="false">Tokens</button></div><span class="btn sm">New token</span></div></div>
+                  <table>
+                    <thead><tr><th>Asset</th><th>Held in</th><th class="num">Balance</th><th class="num">Value</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="asset"><span class="coin">₳</span><b>ADA</b><span class="muted">Cardano</span></span></td><td class="muted">3 wallets</td><td class="num"><span data-total>9,932.75</span></td><td class="num">≈ $<span data-fiat>3,781</span></td></tr>
+                      <tr><td><span class="asset"><span class="coin token">D</span><b>DRIP</b><span class="muted">Drip Coffee points</span></span></td><td class="muted">2 wallets</td><td class="num">2,000</td><td class="num muted">no price</td></tr>
+                      <tr><td><span class="asset"><span class="coin token">I</span><b>IVN</b><span class="muted">IvanCoin</span></span></td><td class="muted">3 wallets</td><td class="num">988,700</td><td class="num muted">no price</td></tr>
+                      <tr><td><span class="asset"><span class="coin token">P</span><b>PLOT</b></span></td><td class="muted">2 wallets</td><td class="num">90</td><td class="num muted">no price</td></tr>
+                      <tr><td><span class="asset"><span class="coin token">A</span><b>ATLAS #7</b><span class="tag">One of a kind</span></span></td><td class="muted">Savings</td><td class="num">1</td><td class="num muted">no price</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="box-foot spread"><span class="shot-wallets"><span class="muted">Wallets</span><span><b>Everyday</b> <span class="num">₳7,079.42</span></span><span><b>Savings</b> <span class="num">₳2,650.92</span></span><span><b>Shop</b> <span class="num">₳202.41</span></span></span><span class="shot-link">Add a wallet</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Web Wallet's approval window, as it opens over the page. -->
+      <div class="pop" aria-hidden="true" inert data-pop>
+        <div class="slimbar pop-bar"><span class="brand"><img src="mark.svg" alt="">Web Wallet</span><span class="status"><i class="dot warn"></i>Preprod</span></div>
+        <div class="pop-body">
+          <div><div class="small muted">Request from <span class="num">cardafin.com</span></div><div class="pop-title">Pay ₳25.00</div></div>
+          <div class="box">
+            <div class="pay-row"><span>You pay</span><span>₳25.17</span></div>
+            <div class="pairs"><div><span>Network fee</span><span class="num">₳0.17</span></div></div>
+          </div>
+          <div class="box">
+            <div class="pairs">
+              <div><span>To @ben</span><span class="num">₳25.00<small class="addr">addr_test1qz8gq0…6i8orsj8sf</small></span></div>
+              <div><span>Signs with</span><span><b>Everyday /0</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pop-foot"><span class="pop-done"><i class="dot"></i>Signed. On its way.</span><span class="btn">Not now</span><span class="btn primary" data-sign>Sign</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= what is inside ================= -->
+<section class="band" id="inside" aria-labelledby="inside-h">
+  <div class="wrap">
+    <header class="band-head"><span class="eyebrow">01</span><h2 id="inside-h">What is inside</h2><p>One application for everything you do on Cardano.</p></header>
+
+    <div class="bento">
+
+      <article class="box cell c7">
+        <div class="pic pic-name" aria-hidden="true">
+          <div class="pn-wallets">
+            <span class="chip"><span class="coin token sm">E</span><b>Everyday</b><small>Cardafin Web Wallet</small></span>
+            <span class="chip"><span class="coin token sm">S</span><b>Savings</b><small>Lace</small></span>
+            <span class="chip"><span class="coin token sm">S</span><b>Shop</b><small>Eternl</small></span>
+          </div>
+          <svg class="pn-lines" viewBox="0 0 120 120" preserveAspectRatio="none"><path d="M0 20 C60 20 60 60 120 60"/><path d="M0 60 L120 60"/><path d="M0 100 C60 100 60 60 120 60"/></svg>
+          <span class="pn-flow f1"></span><span class="pn-flow f2"></span><span class="pn-flow f3"></span>
+          <div class="pn-name"><span class="avatar lg">M</span><span><b>@maya</b><small class="num">₳9,932.75 · 3 wallets</small></span></div>
+        </div>
+        <div class="say"><h3>One name for every wallet</h3><p>Bring the wallets you already have. See them as one, pay from any.</p></div>
+      </article>
+
+      <article class="box cell c5">
+        <div class="pic pic-fan" aria-hidden="true">
+          <div class="fan-from"><span class="tag accent">Pay @ben</span></div>
+          <ol class="fan">
+            <li><span class="num">addr1q9x4…k3fw7a</span><small>Monday</small></li>
+            <li><span class="num">addr1qy7c…m2pd0e</span><small>Thursday</small></li>
+            <li><span class="num">addr1q8ht…z5vn4c</span><small>Today</small></li>
+          </ol>
+        </div>
+        <div class="say"><h3>Paid by name, privately</h3><p>Every payment to a name lands at a new address.</p></div>
+      </article>
+
+      <article class="box cell c4">
+        <div class="pic pic-flat" aria-hidden="true">
+          <table class="dense">
+            <tbody>
+              <tr><td><span class="asset"><span class="coin sm">₳</span><b>ADA</b></span></td><td class="num">9,932.75</td></tr>
+              <tr><td><span class="asset"><span class="coin token sm">D</span><b>DRIP</b></span></td><td class="num">2,000</td></tr>
+              <tr><td><span class="asset"><span class="coin token sm">P</span><b>PLOT</b></span></td><td class="num">90</td></tr>
+              <tr class="mint"><td><span class="asset"><span class="coin token sm">Y</span><b>YOURS</b><span class="tag good">New</span></span></td><td class="num">1,000,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="say"><h3>Coins and tokens, as equals</h3><p>Hold them, send them, make your own.</p></div>
+      </article>
+
+      <article class="box cell c8">
+        <div class="pic pic-six" aria-hidden="true">
+          <div class="six">
+            <div><svg viewBox="0 0 24 24"><path d="M4 12h6M14 12h6M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><b>Sell for a price</b><small>Token and money swap</small></div>
+            <div><svg viewBox="0 0 24 24"><path d="M4 18h3v-4H4zM10.5 18h3V10h-3zM17 18h3V6h-3z"/></svg><b>Pay in parts</b><small>Released with the last part</small></div>
+            <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><b>Paid over time</b><small>A part at each date</small></div>
+            <div><svg viewBox="0 0 24 24"><path d="M5 8h12l-3-3M19 16H7l3 3"/></svg><b>Borrow on a token</b><small>Paid back, token returns</small></div>
+            <div><svg viewBox="0 0 24 24"><path d="M12 4v4M7 20h10M9 20c0-5 6-5 6-10a3 3 0 0 0-6 0"/></svg><b>Dead man’s switch</b><small>Silence: the heir gets it</small></div>
+            <div><svg viewBox="0 0 24 24"><path d="M5 19h14M7 15l5-9 5 9M9.5 11h5"/></svg><b>Highest bid wins</b><small>When the clock ends</small></div>
+          </div>
+        </div>
+        <div class="say"><h3>Agreements that keep themselves</h3><p>Six ready-made contracts. No middleman holds anything.</p></div>
+      </article>
+
+      <article class="box cell c6">
+        <div class="pic pic-embed" aria-hidden="true">
+          <pre class="embed-code"><span class="t">&lt;script</span> src=<span class="s">"https://cardafin.com/widgets.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;cardafin-pay</span> to=<span class="s">"@shop"</span> amount=<span class="s">"12.5"</span><span class="t">&gt;</span>
+<span class="t">&lt;cardafin-signin</span> client-id=<span class="s">"cfw_…"</span><span class="t">&gt;</span></pre>
+          <div class="embed-out"><span class="btn primary"><img src="mark.svg" alt="">Pay ₳12.50</span><span class="btn"><img src="mark.svg" alt="">Sign in with Cardafin</span></div>
+        </div>
+        <div class="say"><h3>For your own website</h3><p>One script and a tag: a pay button, “Sign in with Cardafin”, signed callbacks.</p></div>
+      </article>
+
+      <article class="box cell c3">
+        <div class="pic pic-blocks" aria-hidden="true">
+          <ol class="blocks" data-blocks>
+            <li><span class="num">2,163,000</span><small>now</small></li>
+            <li><span class="num">2,162,999</span><small>20 s</small></li>
+            <li><span class="num">2,162,998</span><small>40 s</small></li>
+            <li><span class="num">2,162,997</span><small>1 min</small></li>
+          </ol>
+        </div>
+        <div class="say"><h3>Explorer and staking</h3><p>Blocks, pools, rewards. Nothing hidden.</p></div>
+      </article>
+
+      <article class="box cell c3">
+        <div class="pic pic-notify" aria-hidden="true">
+          <div class="ping"><span class="tag good">In</span><span><b>+₳14.50</b><small>from @ivan · Lunch</small></span></div>
+          <div class="ping p2"><span class="tag good">In</span><span><b>+₳10.00</b><small>Café customer 3</small></span></div>
+        </div>
+        <div class="say"><h3>Know when you are paid</h3><p>Every wallet watched. A notice, or an email.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= two products ================= -->
+<section class="band alt" id="products" aria-labelledby="products-h">
+  <div class="wrap">
+    <header class="band-head"><span class="eyebrow">02</span><h2 id="products-h">Two products</h2><p>The application, and a wallet for your browser. Each works without the other.</p></header>
+    <div class="duo">
+
+      <article class="box prod">
+        <div class="box-head"><h3>Cardafin</h3><span class="tag accent">The application</span></div>
+        <div class="box-body">
+          <p class="prod-line">The website and its server: wallets, payments, tokens, contracts, an explorer and an API for your own sites.</p>
+          <ul class="can">
+            <li>Works with the Web Wallet, Lace, Eternl and other Cardano wallets</li>
+            <li>The server never sees a key or a recovery phrase</li>
+            <li>SQLite to start, Postgres when you grow</li>
+          </ul>
+        </div>
+        <div class="box-foot spread"><span class="status"><i class="dot"></i>Self-host today</span><span class="row"><a class="btn sm" href="https://github.com/cardafin/cardafin">Source</a><a class="btn sm primary" href="https://github.com/cardafin/cardafin/releases/latest">Download</a></span></div>
+      </article>
+
+      <article class="box prod">
+        <div class="box-head"><h3>Cardafin Web Wallet</h3><span class="tag accent">Browser extension</span></div>
+        <div class="box-body">
+          <p class="prod-line">It holds your keys and signs. A site asks; the wallet says in plain words what will happen; you say yes or no.</p>
+          <ul class="can">
+            <li>Keys are made and kept in your browser, behind your password</li>
+            <li>“You pay”, to whom, and the fee, before every signature</li>
+            <li>Only the recovery phrase restores a wallet. Nobody else has it</li>
+          </ul>
+        </div>
+        <div class="box-foot spread"><span class="status"><i class="dot warn"></i>Chrome · test money only</span><span class="row"><a class="btn sm" href="https://github.com/cardafin/cardafin/tree/main/extension#readme">How to install</a><a class="btn sm primary" href="https://github.com/cardafin/cardafin/releases/latest">Get the Web Wallet</a></span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= run it ================= -->
+<section class="band" id="run" aria-labelledby="run-h">
+  <div class="wrap">
+    <header class="band-head"><span class="eyebrow">03</span><h2 id="run-h">Run it</h2><p>On your own machine now. On ours soon.</p></header>
+    <div class="duo run">
+
+      <article class="box">
+        <div class="box-head"><h3>Self-host</h3><span class="status"><i class="dot"></i>Available now</span></div>
+        <div class="box-body">
+          <div class="codebox"><pre id="cmd-try"><span class="c"># Node 24. No account, no database to set up.</span>
+git clone https://github.com/cardafin/cardafin.git
+cd cardafin
+npm ci
+npm run console          <span class="c"># http://localhost:8787</span></pre><button class="btn sm" type="button" data-copy="git clone https://github.com/cardafin/cardafin.git
+cd cardafin
+npm ci
+npm run console">Copy</button></div>
+          <p class="muted small">Starts on a practice network: ten test wallets, made-up money, two weeks of history.</p>
+          <div class="codebox"><pre id="cmd-host"><span class="c"># Or host it for other people: one container.</span>
+cp .env.example .env
+docker compose up -d --build</pre><button class="btn sm" type="button" data-copy="cp .env.example .env
+docker compose up -d --build">Copy</button></div>
+        </div>
+        <div class="box-foot spread"><span class="muted">Apache 2.0</span><span class="row"><a class="btn sm" href="https://github.com/cardafin/cardafin#readme">Read the guide</a><a class="btn sm primary" href="https://github.com/cardafin/cardafin/releases/latest">Download</a></span></div>
+      </article>
+
+      <article class="box cloud">
+        <div class="box-head"><h3>Cardafin Cloud</h3><span class="status"><i class="dot warn"></i>Coming soon</span></div>
+        <div class="box-body">
+          <div class="cloud-pic" aria-hidden="true">
+            <span class="cloud-url"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z"/></svg>cardafin.com/<b>@you</b><i class="caret-blink"></i></span>
+          </div>
+          <ul class="can">
+            <li>The same open-source application, run for you</li>
+            <li>Nothing to install but a wallet</li>
+            <li>Your keys still never leave it</li>
+          </ul>
+        </div>
+        <div class="box-foot spread"><span class="muted">Hear when it opens</span><a class="btn sm" href="https://github.com/cardafin/cardafin/subscription">Watch releases on GitHub</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= status ================= -->
+<section class="band alt" id="status" aria-labelledby="status-h">
+  <div class="wrap">
+    <header class="band-head"><span class="eyebrow">04</span><h2 id="status-h">Where it stands</h2><p>Said plainly, because it is money.</p></header>
+    <div class="box">
+      <ol class="road">
+        <li data-state="done"><span class="status"><i class="dot"></i>Works</span><b>Practice network</b><small>On your computer, made-up money</small></li>
+        <li data-state="done"><span class="status"><i class="dot"></i>Works</span><b>Preprod test network</b><small>Real Cardano rules, test ADA</small></li>
+        <li data-state="done"><span class="status"><i class="dot"></i>Works</span><b>Mainnet, read-only</b><small>See real wallets. Nothing can be sent</small></li>
+        <li data-state="todo"><span class="status"><i class="dot off"></i>Not yet</span><b>Mainnet, sending</b><small>After an outside security review</small></li>
+      </ol>
+      <div class="box-note">No outside security review has been done yet. Do not put real funds in the Web Wallet.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="end on-dk">
+  <div class="wrap end-in">
+    <a class="brand" href="/"><img src="mark.svg" alt="">Cardafin</a>
+    <span class="end-say">Open source, Apache 2.0.</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/cardafin/cardafin">GitHub</a>
+      <a href="https://github.com/cardafin/cardafin/releases/latest">Download</a>
+      <a href="https://github.com/cardafin/cardafin/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/cardafin/cardafin/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "about": "Captured from the local devnet (Yaci DevKit 0.12.0, cardano-node in the Conway era, magic 42) on 2026-12-24 by scripts/contracts-devnet-all.mjs and scripts/contracts-devnet.mjs: what its API says of itself, and the ledger's own words for each kind of refusal as they come back through lucid's Blockfrost provider (cut to 600 characters, as chain.ts hands them on).",
+  "genesis": {
+    "active_slots_coefficient": 1.0,
+    "update_quorum": 1,
+    "max_lovelace_supply": "45000000000000000",
+    "network_magic": 42,
+    "epoch_length": 600,
+    "system_start": 1798093218,
+    "slots_per_kes_period": 10000000,
+    "slot_length": 1,
+    "max_kes_evolutions": 62,
+    "security_param": 100
+  },
+  "latestBlock": {
+    "time": 1798095048,
+    "height": 38,
+    "slot": 1830,
+    "epoch": 3,
+    "epoch_slot": 30
+  },
+  "eraSummaryNow": {
+    "note": "Ogmios queryLedgerState/eraSummaries at tip slot 1829: the era in force ends, as far as the node knows, at slot 2400; safeZone is 3k/f.",
+    "end": {
+      "slot": 2400,
+      "epoch": 4
+    },
+    "parameters": {
+      "epochLength": 600,
+      "slotLength": {
+        "milliseconds": 1000
+      },
+      "safeZone": 300
+    }
+  },
+  "unknownTransaction": {
+    "status": 404,
+    "body": {
+      "type": "about:blank",
+      "title": "Not Found",
+      "status": 404,
+      "detail": "Transaction not found"
+    }
+  },
+  "refusals": {
+    "time": "Error: {\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (OutsideValidityIntervalUTxO (ValidityInterval {invalidBefore = SJust (SlotNo 2250), invalidHereafter = SJust (SlotNo 2459)}) (SlotNo 2221)))\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"}",
+    "script": "Error: {\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (UtxosFailure (ValidationTagMismatch (IsValid True) (FailedUnexpectedly (PlutusFailure \\\"\\\\nThe PlutusV3 script failed:\\\\nBase64-encoded script bytes:\\\\n\\\\\\\"WQx3AQEAKYAKuiq6GroKq5+queqrnauaSIiIiWYAJkZTABMAgAGYBBgEgAzcOkAFMAgAJIiJZgAmAEYBBuqADiZTABMA0AGYBpgHAAzcOkAAkRGZEswATADABiswATAPN1QBUAKLICCKzABMAgAGKzABMA83VAFQAosgIIrMAEzcOkAIADFZgAmAebqgCoAUWQEEWQDSAaQDQrMAEwATAMN1QAUZgAmAgYBpuqACkYCJgJAAyMBEwEjASMBIwEjASMBIwEjASABkYCJgJGAkYCRgJGAkYCRgJGAkYCQAMjARMBIwEjASMBIwEjASMBIAGRgImAk…",
+    "spent": "Error: {\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (BadInputsUTxO (NonEmptySet (fromList [TxIn (TxId {unTxId = SafeHash \\\"239fee94028d5afe79c095a3734d8d3529b5d0a71a292f02032234884f101e0a\\\"}) (TxIx {unTxIx = 0})]))))\",\"ConwayUtxowFailure (UtxoFailure (ValueNotConservedUTxO Mismatch (RelEQ) {supplied: MaryValue (Coin 360000000) (MultiAsset (fromList [])), expected: MaryValue (Coin 362982520) (MultiAsset (fromList [(PolicyID {policyID = ScriptHash \\\"bd840d969623302f7696414f7e6bf31168a73a9b70bd56f65baa9a73\\\"},fromList [(\\\"53656120617…",
+    "horizon": "Error: {\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (UtxosFailure (CollectErrors (BadTranslation (BabbageContextError (AlonzoContextError (TimeTranslationPastHorizon \\\"PastHorizon {pastHorizonCallStack = [(\\\\\\\"runQuery\\\\\\\",SrcLoc {srcLocPackage = \\\\\\\"ouroboros-consensus-3.0.1.0-5GgJFpEW8P8C1x2g6NqY3r\\\\\\\", srcLocModule = \\\\\\\"Ouroboros.Consensus.HardFork.History.Qry\\\\\\\", srcLocFile = \\\\\\\"ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/HardFork/History/Qry.hs\\\\\\\", srcLocStartLine = 487, srcLocStartCol = 44, srcLocEndL…"
+  }
+}

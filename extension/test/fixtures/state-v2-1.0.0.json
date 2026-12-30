@@ -1,0 +1,371 @@
+{
+ "_note": "chrome.storage.local \"wallet\" as Cardafin Web Wallet 1.0.0 wrote it (schema 2). Password: \"correct horse battery\". Wallets: \"Savings\" (the public test phrase abandon x23 art) and the ten test wallets; https://dapp.example is connected to alice with the account keys. Do not regenerate: this is the old format, kept to test migration.",
+ "savingsXpubHex": "b3f8aad750c8f498d2882d1ecd74bf550e81870e89acaed82e8e10ef5871887091286d601ecfe0aafc2121154db787bf489ccf35c6b5db5d60096052c8b34c2f",
+ "wallet": {
+  "v": 2,
+  "vault": {
+   "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "b29ef764a4db6fce21d6eabe41403dfc"
+   },
+   "check": {
+    "iv": "f236f105ce084d17d3afeb1c",
+    "ct": "aec157865bafc8ac56f607eef0fd04ed2be78aae5be6cffac6c25cb98dd5ddc7affa2db911b5e8cf"
+   }
+  },
+  "wallets": [
+   {
+    "id": "phrase-a3ff6c79f36f18ac",
+    "name": "Savings",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "b3f8aad750c8f498d2882d1ecd74bf550e81870e89acaed82e8e10ef5871887091286d601ecfe0aafc2121154db787bf489ccf35c6b5db5d60096052c8b34c2f",
+      "stakeKeyHashHex": "c2f45a16a6685616e566c00fc081fe59f8bd7ab679ee15e9ce203446",
+      "paymentKeyHashHex": "00b7847c89d5721592fc0cc8932f50a8f8258b39b93861140a1b99fb"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "0ac0681cfd3a8b274bc6a70ec062ed7e20600b541a1ceb6a0e3756527b43d3b1655db153b33ea9eb8666667fa7299785ef72b301cd6047cede50b5b6ee20c4b9",
+     "stakeKeyHashHex": "8ed8443e52dc4d761db17d4beff84962f2ea355fcb91591c3d4dbfe4",
+     "paymentKeyHashHex": "cd8bede8affbab812d2b81a6739f69bdf53fa2a297efb10147243385"
+    },
+    "secret": {
+     "iv": "2fea2022f0d2fa875f54245a",
+     "ct": "4708a3cf280be7e8f6fa4b948a21962438ee241381a2dcfc810b4ed699acbde81a43313409e38eb939d9795eadb688f3fade41c164502a636b87b35c85e0eb5fab990648d0007a3a2da853348cee56d79c30ebaacbeee1d2ca40b164fac5269c8a"
+    }
+   },
+   {
+    "id": "alice",
+    "name": "Alice",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "0cffabd6c925ae1e16f5f67d6970788785aba0999c43a6606e33484fe6c9299cc632c9084d4011e2b0f0b883fe0b12926d78ba7de8e4ee4a5656b55d03fe6c8a",
+      "stakeKeyHashHex": "95e54b9486945e2bce162a0b4518eed534db80bb6131afa3f9e1bbae",
+      "paymentKeyHashHex": "fcad64fbe1b8af8f4b4105df39a84d7963f9b0bd5eeabfdcddd9649b"
+     },
+     {
+      "index": 1,
+      "xpubHex": "55d084415097e30e918f6453d5a851730066ece54c661f04e0af0203538a21a8da509fdd184964b0603c4ccf3c9435bd55df14b8851e4df44196cf7907075129",
+      "stakeKeyHashHex": "1619effa352b222b0bf2aa03578087b5eaa0bfbc16035047863ab5d8",
+      "paymentKeyHashHex": "6bb7ae5ce151e4832ec336e5bf9320cd00d81504978c14d2f2e98f73"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 2,
+     "xpubHex": "74819e7fbd54b5dc28933b7df6119d08229f2f20d25280a8914bd807c51131bd3b981f3b632b1b3385cd1d2e75f33ba6c8729019c90ceaccea404d13806d2249",
+     "stakeKeyHashHex": "f8f8cde9434033e50ecd97c73b3992b6df4029511aa6826cfa7dab78",
+     "paymentKeyHashHex": "f6bd4dd296194b186bddcbc2503a78cd8dd7e81510ab811f5a296291"
+    },
+    "builtin": "alice",
+    "secret": {
+     "iv": "45ccdf5740e5e9914d2a69b4",
+     "ct": "d3949b1ae6275db8b7d6108329f5048a885816139e3c79be96da487e412623db281684f1494048a381553fa6f482e3c951b16cb9bba3d640c0ce0d7666ec19981923c42006c0542b097268c0149c10c939161f98bd374ba5da249777cbc38809af"
+    }
+   },
+   {
+    "id": "bob",
+    "name": "Bob",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "d263206d9f2f271c9244288b587b463884da36d527dd6a6bc5e72702ccddf374b74109d691a57fb6499aabdfbff7d9da037e67b7ce62c9e3bb2a9266395f40c2",
+      "stakeKeyHashHex": "4e660f79ce4221d52a2dc249da925112b3ea46bcaba9ce48174fa358",
+      "paymentKeyHashHex": "fdeb4bf0e8c077114a4553f1e05395e9fb7114db177f02f7b65c8de4"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "843e5d6ada23edd6d1bfe3895f278d2429988f6790fff41e935c66fae0e77308377b030f5db27dcfd746f0a4cc63821bb98f95148654c917aea320acc32d1b00",
+     "stakeKeyHashHex": "3df2025c9beebe31e521e9101f80146487acce69388c4f027d46f8e8",
+     "paymentKeyHashHex": "ba7280154f28e3f8624aba7e9256ddaead8a11cd462ef29eff859186"
+    },
+    "builtin": "bob",
+    "secret": {
+     "iv": "d26e41136f01d230117aa14b",
+     "ct": "bcfd5c54b2c2f2de5589e5008475d05d113757ffbf5651f50a6d433713120ce35d54b00bc40b74c2df145150fa3d2153430be6b928d060aed39c086069862a228de48ed68f9e0951dacc48a034aac7c4f5bf635cc1f1edf3a054daf0b156a4a7e2"
+    }
+   },
+   {
+    "id": "carol",
+    "name": "Carol",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "9baf55b7872f6493fb4f1e84f48ff8aefe5ac8c9731c748b6d8dc3ca60b7c4421798d2abb98f47c577bc435e404c8ff4253ebddd16078c928bb4077866457df9",
+      "stakeKeyHashHex": "222290ad38cd0b28a3dd0f44226317fa647acd8116d2b953cd5ce32b",
+      "paymentKeyHashHex": "077d0b176f35e70e90c4f64ef284cdcdb0b3db64e8b0813a841e29a6"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "5fb16c112780023b050a1fa572a6687ba443f8b6214bf00a4b0f6e8066ded68020cee70b3617f135a276cc4bb8bbe36b5b8e18f7ff998b21f05e5d18c2dc5787",
+     "stakeKeyHashHex": "5cd1b1f45303d890f1e24d1a62205ce94cfc0dc043cd45eff7091136",
+     "paymentKeyHashHex": "31ea2c0a34a30d5018da5b37542d567c844e296cb335f60f44c7fde8"
+    },
+    "builtin": "carol",
+    "secret": {
+     "iv": "d5b0d64f26fabd5dbc1c4804",
+     "ct": "0c70c4b248f07ad316b59540423643291f53feaa592f86a9a643c37152c251e8c0b536a2ce20b85e7778722ebe80faabdbcd300ff047c05e64b242fc329658990e0a948a5229f4d7b1cc71123c1188f1f1d1e7424f3cd59c112e8ba9eddbe417a6"
+    }
+   },
+   {
+    "id": "dave",
+    "name": "Dave",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "b61e126653592bd2f9a78ca8d7ac05681b46754b800e06accda31ee4c83e4a69afa65c19acb511a145ba24d542d0481dfdc692bc3f7f78c49a0c3a108f092979",
+      "stakeKeyHashHex": "f198c63124788deb4b9d04edc5fb07ba9658029d71826d5f14b9cb23",
+      "paymentKeyHashHex": "0cc242c845bf2781adfd909d972ed83798e43d0c2e4efc6ffa7110b6"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "abb483569b5cb9ac94dc5af0f511a09f86e484078ba34f7af78ff2077de355e7ae988826af5dd4d8549aebddd7f2dd8d85dc9e906207c6ce5cac0b530109cb9c",
+     "stakeKeyHashHex": "5a1dc93b7b4f248fa53015fcbd87f84fd4b92c070811c9b011de871f",
+     "paymentKeyHashHex": "3df91820d5cb1b2d0b609c420232e437945cab481c682129c9b63440"
+    },
+    "builtin": "dave",
+    "secret": {
+     "iv": "c318d1436341acd72081512d",
+     "ct": "910fdf7ac8d5b1df5e3813b60a22737e989442886f1428f3251976afd752990ff1c0a4f62df5ee4b9783941d378c70972ad33506358d3081d9e8379f817105cea53cb188aa1270943a64dfcded6a529f01b9f5e076eff9ed0df6e877c4d851ef68"
+    }
+   },
+   {
+    "id": "erin",
+    "name": "Erin",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "40d7f4626da47db561895bdb6ce1e7bbfa8fdefb09f8f723b3334de6aee4c9a030d37d93cf7461895fb6959b8b043c6492b08f0d8dd4b2e310d30be724a4568e",
+      "stakeKeyHashHex": "03ce4be0a3bcea359fa094f9abb5f965f488f875489a3f7423dcb638",
+      "paymentKeyHashHex": "84a076bc931cb558d95d98c87cdc17b4addd522f45242a4aa948b7cb"
+     },
+     {
+      "index": 1,
+      "xpubHex": "751784683bc112dde3c11e907f2a0a393e26c0f9e578b797df49da0b7bca96af1272c378f535b0ba06f7d4d6c5ffc20b798680f17c27a6dc0dc7a274ec051d59",
+      "stakeKeyHashHex": "cc48f289566d44be069f7ad4aad579577acdfcd720c24c8219fbdb50",
+      "paymentKeyHashHex": "0c56e206aedd7d57d0d9c58a33fe7bd8da80b73a50126d9d1754fd82"
+     },
+     {
+      "index": 2,
+      "xpubHex": "9be5c161c2e1bdf0fa315cefdbda2cde4e792ba8c1752ed4ff98e7e2e40a6bd9bc002411b5785a8607081a4f43992250124f8c08ea019ca820138c43acbdc64d",
+      "stakeKeyHashHex": "3aa178813f1f1accd8ec19c4ab1099bf496fe2688b5c4b3c002dcbf0",
+      "paymentKeyHashHex": "0fb4aa4670c4245e737c1302c52b0cc4b628325bacf24b7fa300617b"
+     },
+     {
+      "index": 3,
+      "xpubHex": "6e54f49aa692dfa1aff03a80689e275a7d9db0df6ca0212ca4bee6aea270cb1d56e47d6f04011d1bbd41df96bf36c391f8e5efe8bddd1d0587dc56e077c130bc",
+      "stakeKeyHashHex": "c2832c1513fb89d80deb7fb7be4408f44f73ab05919c98aa97a3a27a",
+      "paymentKeyHashHex": "6023052854b79934c8fe36e3a19eb80c77380706decfdf98b5659505"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 4,
+     "xpubHex": "98efc81b50f1d3583cc7a03b95555b7349079a1da6412615bcef58197c9d4ca42d358343442c5750cb81abe773c76379a1f76e6caefa60c0154b3086ac93c092",
+     "stakeKeyHashHex": "34e0ea6464768ab993a04a58363b5c2743ec36bd0271373088a4d0f0",
+     "paymentKeyHashHex": "17adff61e8c0b9101108f6f7acecd53646b64c7e68f145a51b48dad2"
+    },
+    "builtin": "erin",
+    "secret": {
+     "iv": "992565438fffcafead88dcf7",
+     "ct": "44c2408acf09d5536da6b8d167fbf41903f4fa16e2bd0821b56c079a4ea2aab8fd0196376c3e21f78cbaf497a23720f7cb2cf10f6685423215be19fd1d84e1587579c239d1d77d9b4a2edce8a80599cc02a9f11ef85afda894269cb8d808482800"
+    }
+   },
+   {
+    "id": "frank",
+    "name": "Frank",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "4373009c1d8e09c79b123fc526d36c94156f9602f8ad5495e00ff9189d39e5138b374d83263e2c200d785e09ec3118455d41fac5c338b6a0cba7819073256c87",
+      "stakeKeyHashHex": "802126b2e3362deae19c901f5bf3f9572158e4f1f4963d4287bbdca5",
+      "paymentKeyHashHex": "9828b0db4370015d37493fe08f15c8ed1151088249ec1291b67f858e"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "38e90699108edf7248893dd8a17539f0f2b43bc214af7430e5cb569d6ff46f59147e2652d4f3ac437a57b4cdc83753a7185e9c237d93ff2ab5c15975afdc5df9",
+     "stakeKeyHashHex": "adbed81e00d8a320826d8a4a17936ba4f2b61ece184e02d6fe8337b6",
+     "paymentKeyHashHex": "c3b8623a08e4a69157b9d115566475eecc3341e676fb08f4ce16ee53"
+    },
+    "builtin": "frank",
+    "secret": {
+     "iv": "b5950553df3cbb82743a7145",
+     "ct": "b31e089b1f038a0b78613844f40774c70ccbf67e7d9d8eb748653755649bc4eeeb51783d6b5383bce4196b4f5e22a74df33f3527f050b11ef785a524e0db008b809175c56872d9f3a9f73d98aff257aa9334250d1d572699c5b8f203b7e9061f3d"
+    }
+   },
+   {
+    "id": "grace",
+    "name": "Grace",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "a96f2565c3087b669ae11e601ad28ed0aea3769abb66355be2c88b055122a53c00822b6b41c91418116f374347f04631273a8deae15c1f7028fb35fbf4205c4e",
+      "stakeKeyHashHex": "6b1333c4fc1cc3b5efb202f3d6ecb99ec73c30268770e90376d23bac",
+      "paymentKeyHashHex": "26da64a98ff13351f97f0b940c5b312b35e47d9c063e1694b3ccd295"
+     },
+     {
+      "index": 1,
+      "xpubHex": "41d6ccc0456a5d4a270e55f06c2af99ec06d29adae575e189b5f78cff664cf9b0c16a6a6306db0bf23488b58355f1a884ec95cd1f622911543a48e8ab4260590",
+      "stakeKeyHashHex": "b26b9afa46bd964a5b5338ff5143c86674d7aeb23693b8c7a96725de",
+      "paymentKeyHashHex": "9e722c265bc92aa4cacfb2385b09579fea820cf2448299dc5d4f945d"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 2,
+     "xpubHex": "e4c93cf7b23f4af415b01ced0b1e5aa3c4a61eb7409b6bdd4c1e5ddf41e8ba4fcaae30012685d77f0e41f95987ef307f424d3102990979bbc85b9f6e99582cb4",
+     "stakeKeyHashHex": "fd64fd08a9f42b72052fa64677de8fa5aee833326c38010eb5a50c23",
+     "paymentKeyHashHex": "d67a339d3cc8def270e2d78774245c507a6443af1a1058078037b0ad"
+    },
+    "builtin": "grace",
+    "secret": {
+     "iv": "af3f313554a90f2aec868321",
+     "ct": "41ea892fc9dacfdc5b3bc115eabe6586854e0acdad0497429283bf55ef9f8497679d482aff21c1d5c0980d6c341aeccca637ec79ccc8f947b002bb53c1082cd3aecb1cc53bd2684432e47e29e8a1b007940b05b709ba68731881179da0aea751cc"
+    }
+   },
+   {
+    "id": "heidi",
+    "name": "Heidi",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "0816788fed3dfab50dbd59af14e383c0d2829145f082645207dbe704162a89f71a0f12c9d547c176d18f98ed8bbbb00983446f5d343996ac92f728d1eb7ad2c8",
+      "stakeKeyHashHex": "4d61ac4f2ebe696bfb0ec4bb1e128bbeba6282573749e9f200cb7461",
+      "paymentKeyHashHex": "affe7e5a0ef1dcccc39f7cc00d62bf1a45c6c095c553274e7b9c6b95"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "7f6e064a0c01a3f1c8359097c23c12a17391f204c70af5c9e286423a5155203061325d4d3529815f61dbbe4f2df3e3a484d7a4aba0162183fd9c39ca56f2c616",
+     "stakeKeyHashHex": "192d297e451f5df7613594db7839102cbc44a6717782efffe944b836",
+     "paymentKeyHashHex": "6df1bf9aa702932484dc121b57d2f86e0dc162e3809d1922fdf016d1"
+    },
+    "builtin": "heidi",
+    "secret": {
+     "iv": "c490a7e10c9d5610faa01665",
+     "ct": "9786eb552daabd5f18852bc5ecadee07e055d326c546ee140dcbc96f96462bb04cb456c479eadca014a2d23ab4fc5e1633e5793e5cf04d6b70e07777c69a879b9cd2b399edb180122e852875d21b9802220a59d892298245fa8c01ef7127eb2bb3"
+    }
+   },
+   {
+    "id": "ivan",
+    "name": "Ivan",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "cd3f7ee968bf82c5e8810fe73171ab2fdf305d2e4e4ef2a7e39e495cdbfa9ae7e93119506bdf2c8cb5544748bf572fdd58db81d44868c45f13a6be19200323a6",
+      "stakeKeyHashHex": "6107761bdac3e44710f99d7926f7434fd248b62007432ace9b367441",
+      "paymentKeyHashHex": "a16f7728bd063cc497bd0df38eb6d3196e03692bd3b4e4a8b617c3ae"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 1,
+     "xpubHex": "56f01686b880485c69b6075023c58c2832525b0ee3a5f9139c74287eecadaf563645a6171bb473f905b7985edf511c18db0e66b56b6c9f23d434a0cd08c8d306",
+     "stakeKeyHashHex": "218ec77a2f94a81f92b486bfa694d4fbc8fbad31fb59e1bb7dad85ed",
+     "paymentKeyHashHex": "166db5ef4628f2cb4c734dc940825cdea2dce45384ad42067e3bc638"
+    },
+    "builtin": "ivan",
+    "secret": {
+     "iv": "d68f5772a27895a0e07976df",
+     "ct": "0f8823961c495d63ef4144da3bf8d5c3a2976a9dd9f3c6d2799cc16afd1bc0f024283cc35a1cfb84a4ec307c02d97f4b2e8e3aec2ceeb36be7e73814aa723d710d6f0b89df644302f4d64638f7eb787d383bd6031959285d11146e8d192b58acae"
+    }
+   },
+   {
+    "id": "judy",
+    "name": "Judy",
+    "kind": "hd",
+    "source": "phrase",
+    "accounts": [
+     {
+      "index": 0,
+      "xpubHex": "1a276850e0b6916f2926ff88ec6fb132cb5de38bc9eddec4be0c22db731cdf1a299a331f8a6e1db157404d0ed71fdbf61f14a2ba18426c807619f7be17f5cf18",
+      "stakeKeyHashHex": "13f8a5e1cfac4e2429c5d029425c7c09d4700ed4b86819ca36f9a537",
+      "paymentKeyHashHex": "aad344be8655180440b00b8c935f7f03c87b0b723f8d986f15ecfe85"
+     },
+     {
+      "index": 1,
+      "xpubHex": "4fbb41ed44b03d1a39942546eec4446ecb4850c2460f8d5b1b9c20828f16b6ff75af60b1e0d9299c1412d728b9a5a9df8e4947cdc9593eb14f7831d8fdec0855",
+      "stakeKeyHashHex": "d90cb428f3a56bd353533efed2d15c53c9b21a81e6c8352eebd8e8e5",
+      "paymentKeyHashHex": "494fc8cf2d8107e9b864a1a21a6de088cdf4ee0a57525974554db97b"
+     }
+    ],
+    "activeAccount": 0,
+    "next": {
+     "index": 2,
+     "xpubHex": "c5dfa73ba153c84fef4f1588df55ebfea2aaa9f50257f05e119789252aacc785db63fc56fc0ffdbc1c478a08a84370d33b5b31a9a043e8a631405ab6f4eabb33",
+     "stakeKeyHashHex": "cb811294c0fb47e52b3af8dca9d5fcac7447aca32a4dee4000907ce3",
+     "paymentKeyHashHex": "ceb9dc71fc69ff31f693144468cb286cde66622276ba2cac46e1eae5"
+    },
+    "builtin": "judy",
+    "secret": {
+     "iv": "8b8f27a1d5965f45d906cbeb",
+     "ct": "9835e45b289c550ca53ef177c31a3ab0aa525bb51373a308c460316ade6c41208e96df87b6d05701bb19c9afc13e1c8217c878be0bb926df751bb196ed2a7d6aaa7cdfc6a7b24c1d6c8418b273c45cf83d3d5c26b84a2a73b52d6d54b277f165cd"
+    }
+   }
+  ],
+  "activeWalletId": "alice",
+  "network": "dev",
+  "settings": {
+   "autoLockMinutes": 15,
+   "devServer": "http://localhost:8787",
+   "localNode": "http://127.0.0.1:18080/api/v1"
+  },
+  "sites": {
+   "https://dapp.example": {
+    "wallets": {
+     "alice": {
+      "at": 1797768000700,
+      "networks": [
+       "dev"
+      ],
+      "keys": true
+     }
+    }
+   }
+  },
+  "activity": [
+   {
+    "at": 1797768000700,
+    "origin": "https://dapp.example",
+    "kind": "connect",
+    "outcome": "approved",
+    "detail": "Alice, with its account keys"
+   }
+  ]
+ }
+}

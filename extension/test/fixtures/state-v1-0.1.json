@@ -1,0 +1,55 @@
+{
+ "_note": "chrome.storage.local \"wallet\" in the shape of Cardafin Wallet 0.1 (schema 1): the entropy and the check record are AES-GCM with no additional data. Password: \"correct horse battery\". One wallet from the public test phrase abandon x23 art. Kept to test migration.",
+ "savingsXpubHex": "b3f8aad750c8f498d2882d1ecd74bf550e81870e89acaed82e8e10ef5871887091286d601ecfe0aafc2121154db787bf489ccf35c6b5db5d60096052c8b34c2f",
+ "wallet": {
+  "v": 1,
+  "vault": {
+   "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "1847db9217a3fdf1fdf77a7e38c4c0bb"
+   },
+   "check": {
+    "iv": "85d63ad411bc2b19bef68a70",
+    "ct": "4129f417f580ce75e7c4b0af06da08645fc7e84cdefa11b1011a278a65044cc6baefc6a836635fe3"
+   },
+   "wallets": [
+    {
+     "id": "w-1",
+     "name": "Mine",
+     "kind": "hd",
+     "secret": {
+      "iv": "fba140ee25eb86a7cdf1393a",
+      "ct": "19bfd47ddcde742252922ef3dc0d0509b9fc7c33d6622e9bac8b1673ea56844436d2dedfe34e6a474f40e139e03be4ff"
+     },
+     "accounts": [
+      {
+       "index": 0,
+       "name": "Account 0",
+       "xvk": "acct_xvk1k0u2446ser6f355g950v6a9l258grpcw3xk2akpw3cgw7kr33pcfz2rdvq0vlc92lssjz92dk7rm7jyueu6uddwmt4sqjczjeze5ctc7s0f98"
+      }
+     ]
+    }
+   ]
+  },
+  "active": {
+   "walletId": "w-1",
+   "account": 0
+  },
+  "network": "preview",
+  "settings": {
+   "autoLockMinutes": 30
+  },
+  "sites": {
+   "https://a.example": {
+    "networks": [
+     "preview"
+    ],
+    "walletId": "w-1",
+    "account": 0,
+    "connectedAt": 5
+   }
+  }
+ }
+}

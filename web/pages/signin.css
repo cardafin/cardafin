@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* /signin: one compact column under the dark bar, with the three steps of a
+   new profile across its top. */
+
+.signin-view { gap: 1rem; padding-top: 1.75rem; }
+
+.signin-who .linkbtn { font-size: .75rem; }
+.signin-who:empty, .signin-progress:empty { display: none; }
+.signin-progress > li b { font-weight: inherit; }
+.signin-progress > li[data-state="later"] { color: var(--muted); }
+.signin-col { display: grid; gap: .75rem; align-content: start; }
+.signin-col h1 { font-size: 1.25rem; }
+.signin-col h2 { font-size: .875rem; }
+.signin-col .lede { font-size: .8125rem; }
+.signin-col .box-body { gap: .5rem; }
+.signin-col .box-body > p.muted { font-size: .8125rem; }
+.signin-col .hint.pos { color: var(--pos); }
+.signin-col .code { font-size: 1.25rem; letter-spacing: .3em; height: 2.5rem; max-width: 12.5rem; font-weight: 500; }
+.signin-col .at { color: var(--muted); font-weight: 600; }
+.signin-step-head { display: flex; align-items: center; gap: .625rem; min-width: 0; }
+.signin-step-head h2 { flex: none; }
+.signin-step-head .clip { margin-left: auto; font-size: .75rem; }
+.signin-n { width: 1.375rem; height: 1.375rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 600 .75rem var(--font-sans); flex: none; }
+.signin-step.done .signin-n { background: var(--pos-soft); color: var(--pos); border: 1px solid var(--pos-line); }
+.signin-step.later .signin-n { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.signin-step.later h2, .signin-step.later p { color: var(--muted); }
+.signin-step.done, .signin-step.later { padding-top: .625rem; padding-bottom: .625rem; background: var(--surface-2); }
+.signin-step.later p { display: none; }

@@ -1,0 +1,24 @@
+# What never goes into the image: secrets, local data, tools, tests and their leftovers.
+.env
+.env.*
+!.env.example
+.data
+.tools
+.git
+.github
+node_modules
+e2e
+interop
+docs
+extension
+scripts
+contracts/build
+web/drafts
+**/*.test.ts
+**/*.test.mjs
+**/*.pg-test.ts
+**/*.contract.ts
+*.md
+Dockerfile
+docker-compose.yml
+site

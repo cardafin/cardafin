@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* A widget, inside its frame on somebody else's page: one small box in the
+   look of the rest of cardafin. A white panel with a 1px border, a grey foot
+   with the one dark button. Controls are 32px here at any width: the frame is
+   narrow on every screen. */
+
+html, body.embed { height: auto; background: transparent; }
+body.embed { margin: 0; overflow: hidden; display: block; min-height: 0; }
+.em { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); padding: 10px 14px 0; display: grid; gap: 4px; min-width: 0; overflow: hidden; }
+.em > :last-child:not(.em-foot) { margin-bottom: 10px; }
+.em-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.em-top b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.em-top .num { font-size: 16px; font-weight: 500; white-space: nowrap; }
+.em-sub { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+a.em-sub { color: var(--link); font-weight: 500; }
+.em-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin: 6px -14px 0; padding: 8px 14px; background: var(--surface-2); border-top: 1px solid var(--line); }
+.em-foot .status { margin-right: auto; font-size: 12px; }
+.em-foot + .em-err { margin-top: 6px; }
+.em-by { color: var(--muted); font-size: 12px; }
+.em-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 12px; background: var(--dk); color: var(--dk-fg); font-size: 14px; font-weight: 500; line-height: 1; border: 1px solid var(--dk-edge); border-radius: var(--radius-md); white-space: nowrap; }
+.em-btn:hover { background: var(--dk-2); }
+.em-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+.em-btn:disabled { opacity: .5; cursor: default; }
+.em-btn svg { width: 16px; height: 16px; flex: none; }
+.em-btn.block { display: flex; width: 100%; }
+.em-asset { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.em-asset .stack { gap: 0; }
+.em-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 6px -14px 0; font-size: 13px; }
+.em-kv dt, .em-kv dd { padding: 7px 14px; border-top: 1px solid var(--line-soft); }
+.em-kv dt { color: var(--muted); }
+.em-kv dd { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.em-kv + .em-sub { padding-top: 8px; border-top: 1px solid var(--line-soft); margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+.em-err { color: var(--neg); font-size: 12px; }
+.em-err:empty { display: none; }
+.em-bare { display: block; }

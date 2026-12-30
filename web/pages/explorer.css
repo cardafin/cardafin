@@ -1,0 +1,101 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* The explorer: one bar of tabs and search, then boxes of dense tables.
+   Everything here is layout for this page; the parts come from app.css. */
+
+/* ---- the bar: where you are in the explorer, and search ---- */
+.ex-head { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 .75rem; background: var(--surface-2); flex: none; }
+.ex-head .tabs { flex: 1 0 auto; flex-wrap: nowrap; border-bottom: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ex-head .tabs > * { min-height: 2.6875rem; margin-bottom: 0; white-space: nowrap; }
+.ex-head .tabs > :focus-visible { outline-offset: -2px; }
+.ex-head .search { flex: 1 1 15rem; flex-wrap: nowrap; gap: var(--space-8); max-width: 25.75rem; margin-left: auto; padding: .3125rem .375rem; }
+
+/* ---- a view ---- */
+.ex-page { flex: none; }
+.ex-page[aria-busy] { opacity: .6; }
+.ex-h { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; min-width: 0; }
+.ex-h h1 { overflow-wrap: anywhere; min-width: 0; }
+.ex-sec .sub, .ex-lead .sub { color: var(--muted); font-size: .75rem; }
+.ex-id { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem .75rem; padding: .5rem 1rem; border-bottom: 1px solid var(--line-soft); }
+.ex-id .addr { min-width: 0; }
+.ex-pad { padding: .75rem 1rem; border-bottom: 1px solid var(--line-soft); }
+.ex-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ex-filter { width: 13.75rem; }
+.ex-none { color: var(--muted); padding: 1rem; font-size: .8125rem; }
+.ex-cap { border-top: 1px solid var(--line-soft); padding: .5625rem 1rem; font-size: .75rem; }
+.ex-older { justify-content: flex-start; }
+.ex-page .empty b { color: var(--fg); }
+.ex-page .empty .addr { color: var(--fg); }
+
+/* the figures: four to a row */
+.ex-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ex-tiles > .stat { display: flex; flex-direction: column; gap: .25rem; padding: .75rem 1rem; }
+.ex-tiles .strip-note a { font-weight: 500; }
+.ex-tiles .strip-value .bar { vertical-align: 0; }
+
+/* two columns of boxes */
+.ex-cols > .side { flex-basis: 23.75rem; }
+.ex-cols.even > * { flex: 1 1 27.5rem; min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+.ex-facts > .side { flex-basis: 21.25rem; }
+
+/* tables: one line a row; a hash or an address in small mono */
+.ex-page td { white-space: nowrap; }
+.ex-page td.who { max-width: 0; min-width: 12.5rem; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.ex-page td.strong, .ex-page td.strong a { font-weight: 600; }
+.ex-page td.num.l { text-align: left; }
+.ex-page tr.top td { vertical-align: top; }
+.ex-page td .sub { display: block; color: var(--muted); font-size: .75rem; }
+.ex-page td .mono, .ex-page td.mono, .ex-page .kv .mono { font-size: .75rem; }
+.ex-page td.mono { color: var(--muted); }
+.ex-page td .lines, .ex-lines { display: grid; gap: 1px; }
+.ex-page td.num .lines { justify-items: end; }
+.ex-cols .side th, .ex-cols .side td { padding-left: .75rem; padding-right: .75rem; }
+.ex-cols .side th:first-child, .ex-cols .side td:first-child { padding-left: 1rem; }
+.ex-cols .side th:last-child, .ex-cols .side td:last-child { padding-right: 1rem; }
+
+/* facts: a label, then what it is, one hairline between rows */
+.ex-page .kv { grid-template-columns: minmax(7.5rem, 11.25rem) minmax(0, 1fr); gap: 0; }
+.ex-page .kv dt, .ex-page .kv dd { padding: .5625rem 1rem; border-top: 1px solid var(--line-soft); }
+.ex-page .kv dd { padding-left: 0; }
+.ex-page .kv dt:first-of-type, .ex-page .kv dd:first-of-type { border-top: 0; }
+.ex-page .kv .copy { flex-wrap: wrap; }
+.ex-page .box > .receipt { border: 0; border-radius: 0; }
+
+/* transactions by the hour: one column an hour, one slice a step */
+.ex-chart { padding: .75rem 1rem .625rem; }
+.ex-hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; align-items: end; height: 4rem; border-bottom: 1px solid var(--line-soft); }
+.ex-hours > span { display: flex; flex-direction: column-reverse; gap: 1px; }
+.ex-hours i { height: .25rem; background: var(--accent-edge); }
+.ex-hours > span.now i { background: var(--accent); }
+.ex-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; padding-top: .25rem; }
+
+/* what a transaction carries besides money */
+.ex-meta-item { padding: .5625rem 1rem; border-top: 1px solid var(--line-soft); display: grid; gap: .5rem; min-width: 0; }
+.ex-meta-item:first-of-type { border-top: 0; }
+.ex-meta-line { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.ex-meta-line > :first-child { flex: 0 0 10.25rem; }
+.ex-meta { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ex-foot { align-items: center; }
+.ex-foot .check { color: var(--fg); }
+
+@media (max-width: 56.25em) {
+  .ex-head .tabs { flex: 1 1 100%; }
+  .ex-head .search { flex-basis: 100%; max-width: none; border-top: 1px solid var(--line); padding: .5rem; }
+  .ex-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-page td.who { max-width: 16.25rem; width: auto; min-width: 10.625rem; }
+  .ex-cols .lead td.who { max-width: 0; width: 100%; min-width: 9.375rem; }
+  .ex-cols.even > * { flex-basis: 100%; }
+  .ex-filter { width: 100%; }
+}
+@media (max-width: 37.5em) {
+  .ex-head .tabs > * { min-height: 2.75rem; }
+  .ex-page .kv { grid-template-columns: 8.125rem minmax(0, 1fr); }
+  .ex-meta-line > :first-child { flex-basis: 100%; }
+}
+.ex-foot .check .switch { width: 2rem; height: 1.125rem; }
+.ex-id:last-child { border-bottom: 0; }
+.ex-page .kv .copy .linkbtn { font-size: .75rem; }
+/* a picture in a mark sits on no text line (app.css leaves it inline, which makes the row 3px taller) */
+.ex-page .coin img { display: block; }

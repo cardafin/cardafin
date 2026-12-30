@@ -1,0 +1,17 @@
+CDS Symbols and CDS Symbols Mono (cds-symbols.woff2, cds-symbols-mono.woff2)
+
+Each holds one glyph: the ADA sign, U+20B3, which Geist and Geist Mono do not have.
+
+They are Modified Versions of Geist and Geist Mono, Copyright 2024 The Geist Project
+Authors (https://github.com/vercel/geist-font), and are licensed, like them, under the
+SIL Open Font License, Version 1.1: see GEIST-OFL.txt in this folder. They carry a name
+of their own, as the licence asks of a Modified Version.
+
+How the sign is made, by tools/build-symbols.py in the design system's repository:
+the two legs of each font's capital A without its crossbar, and two bars nearly as thick
+and as far apart as the bars of that font's Euro sign, running a little past the legs.
+It keeps the A's cap height and advance and the weight axis (100 to 900), so it sits
+with the numerals at every weight and is one cell wide in mono.
+
+tokens.css loads them with unicode-range: U+20B3 and names them first in --font-sans and
+--font-mono, so they are used for that one sign and nothing else.

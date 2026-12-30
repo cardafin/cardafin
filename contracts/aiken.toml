@@ -1,0 +1,11 @@
+name = "cardafin/contracts"
+version = "1.0.0"
+compiler = "v1.1.24"
+plutus = "v3"
+license = "Apache-2.0"
+description = "Ready-made contracts: sell, pay in parts, paid over time, borrow on a token, dead man's switch, highest bid wins"
+
+[repository]
+user = "cardafin"
+project = "cardafin"
+platform = "github"

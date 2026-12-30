@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Ajay George */
+
+/* /tokens: a box with the list (ADA and every token as equal rows), a box
+   about the one that is open, and the form that makes a token. What these
+   need beyond app.css. */
+
+/* ---- the list ---- */
+.tk-tools { flex: 1; justify-content: flex-end; }
+.tk-search { flex: 0 1 13.75rem; min-width: 7.5rem; }
+.box > .tk-body > .tabs.tk-tabs, .tk-tabs { background: var(--surface); }
+.tk-tabs > :focus-visible { outline-offset: -2px; }
+.tk-table { min-width: 32.5rem; }
+.tk-name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; min-width: 0; }
+.tk-name b { font-weight: 600; }
+.tk-none, .tk-row .tk-rule { font-family: var(--font-sans); }
+.tk-row .tk-rule .status { white-space: normal; }
+.tk-row.made .tk-amt { width: 1%; }
+.tk-row:focus-visible { outline-offset: -2px; }
+.tk-warn { padding: .5625rem 1rem; border-bottom: 1px solid var(--line-soft); color: var(--muted); font-size: .75rem; }
+
+/* ---- one token ---- */
+.tk-side { position: sticky; top: 1rem; }
+.tk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px .625rem; min-width: 0; }
+.tk-top h2 { overflow-wrap: anywhere; min-width: 0; }
+.tk-about { gap: .5rem; }
+.tk-about p, .tk-about a { overflow-wrap: anywhere; }
+.tk-art { width: 6rem; height: 6rem; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius-md); display: block; }
+.tk-mine { gap: .625rem; background: var(--accent-tint); }
+.tk-detail .pairs { border-top: 1px solid var(--line-soft); }
+.tk-detail .box-head + .pairs { border-top: 0; }
+.tk-detail .pairs .info { margin-left: 2px; }
+.pairs > .tk-sub { padding-top: .25rem; padding-bottom: .25rem; border-top: 0; font-size: .75rem; color: var(--muted); }
+.pairs > .tk-sub > :first-child { padding-left: .75rem; }
+.pairs > .tk-sub + :not(.tk-sub) { margin-top: .3125rem; }
+.tk-detail .copy .linkbtn { font-size: .75rem; }
+.tk-public { max-width: 40rem; width: 100%; }
+.tk-public .tk-detail, .tk-narrow { width: 100%; }
+.tk-narrow { max-width: 40rem; }
+
+/* ---- signing, and the receipt of what will be made ---- */
+.tk-sign { display: grid; gap: .625rem; min-width: 0; }
+.tk-status { color: var(--muted); font-size: .8125rem; }
+.tk-status:empty { display: none; }
+.tk-status.neg { color: var(--neg); }
+.tk-dev { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; font-size: .75rem; }
+.tk-elsewhere { font-size: .8125rem; }
+.tk-elsewhere summary { cursor: pointer; color: var(--link); font-weight: 500; font-size: .75rem; }
+.tk-elsewhere[open] summary { margin-bottom: .5rem; }
+.tk-elsewhere textarea { font-size: .75rem; margin: .5rem 0; }
+.box > .receipt { border: 0; border-radius: 0; border-bottom: 1px solid var(--line-soft); }
+.receipt .tk-cap { margin-bottom: .375rem; }
+.receipt .line.tk-thing { align-items: center; }
+.receipt .line.tk-thing span:first-child { color: var(--fg); }
+.receipt .line .tk-right { text-align: right; }
+.receipt .line.total { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.receipt .line.total span:first-child { color: var(--fg); }
+.receipt .line + p { margin-top: .25rem; }
+.receipt .copy .linkbtn { font-size: .75rem; }
+
+/* ---- make a token ---- */
+.tk-make { padding-bottom: 0; }
+.tk-stage { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.tk-form > .box-body { gap: 1rem; }
+.tk-grid3 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr) minmax(0, .8fr); gap: 1rem; align-items: start; }
+.tk-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: .75rem 1rem; }
+.input.auto { width: auto; max-width: 100%; }
+.tk-pic { display: flex; gap: .5rem; align-items: center; min-width: 0; }
+.tk-pic > .row { flex: 1; }
+.tk-pic-prev { flex: none; line-height: 0; }
+.tk-item { border: 1px solid var(--line); border-radius: var(--radius-md); padding: .75rem; display: grid; gap: .75rem; min-width: 0; }
+.tk-rule-set { border: 0; padding: 0; margin: 0; display: grid; gap: .375rem; min-width: 0; }
+.tk-rule-set legend { padding: 0; margin-bottom: .375rem; }
+.tk-choices { border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.tk-choice { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: .625rem; padding: .5625rem .75rem; border-top: 1px solid var(--line-soft); cursor: pointer; }
+.tk-choice:first-child { border-top: 0; }
+.tk-choice[aria-checked="true"] { background: var(--accent-tint); }
+.tk-choice > input { width: 1rem; height: 1rem; margin: 2px 0 0; accent-color: var(--accent); }
+.tk-choice-text { display: grid; gap: 2px; min-width: 0; }
+.tk-choice-text b { font-weight: 500; }
+.tk-lock { margin-top: .375rem; }
+.tk-lock .input { align-self: flex-start; }
+#tk-ticker, #tk-e-ticker { text-transform: uppercase; }
+#tk-ticker::placeholder { text-transform: none; }
+.tk-note { padding: .625rem 1rem .75rem; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: .75rem; }
+.tk-again { margin-right: auto; }
+
+
+@media (max-width: 56.25em) {
+  .tk-tools { justify-content: flex-start; }
+  .tk-search { flex-basis: 100%; }
+  .tk-side { position: static; }
+  .tk-grid3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 37.5em) {
+  .tk-tools { flex-basis: 100%; }
+  .tk-table { min-width: 0; }
+  .tk-table .tk-in, .tk-table .tk-val, .tk-table .tk-pol, .tk-table .tk-fp { display: none; }
+  .tk-row.made .tk-rule { font-size: .75rem; }
+  .tk-pic { flex-wrap: wrap; }
+}
+/* a picture in a mark sits on no text line (app.css leaves it inline, which makes the row 3px taller) */
+.tk-view .coin img { display: block; }
+/* the list: Coins on top, Tokens under them */
+h3.day.tk-sec { margin: 0; font-size: .75rem; }
+h3.day.tk-sec .count { font-weight: 400; margin-left: 2px; }
